@@ -13,6 +13,7 @@
 \newcommand{\E}{\mathbb E}
 \newcommand{\Prob}{\mathbb P}
 \newcommand{\Law}{\mathcal L}
+\newcommand{\ind}{\mathbf 1}
 \setlength{\emergencystretch}{2.5em}
 
 \begin{document}
@@ -36,7 +37,8 @@ that, at fixed load below one and with a finite second service moment, the total
 stationary workload of $k$ queues and the product of its marginals is at most $Ck^3/n$, so independence holds for
 $k=o(n^{1/3})$. The exponent cannot be improved for the whole class: when the difference of two independent positive
 service requirements has a nonzero singular component, as for deterministic service, the distance is at least
-$c\min\{1,k^3/n\}$.
+$c\min\{1,k^3/n\}$. For every service law the distance is at least $c\min\{1,k^4/n^2\}$, so no law gives
+independence beyond $k=o(n^{1/2})$.
 \end{abstract}
 
 \maketitle
@@ -72,7 +74,8 @@ servers with individual and shared Poisson streams \cite{wright}. Badila et al.\
 transforms for simultaneous arrivals with ordered service requirements \cite{badila}.
 
 We prove that the fourth root can be replaced by the cube root for every service law with a finite second
-moment, and that the cube root cannot be improved for this class.
+moment, and that the cube root cannot be improved for this class. We also prove that no service law gives
+independence once $k$ is of order $\sqrt n$.
 
 \begin{theorem}\label{thm:general}
 There is a constant $C>0$ depending only on $\lambda$ and the service law such that $d_{n,k,k}\le C k^3/n$ for
@@ -82,15 +85,26 @@ service law such that
 \[
 d_{n,k,k}\ge c\min\{1,k^3/n\}\quad(2\le k\le n).
 \]
-Thus $k=o(n^{1/3})$ is the exact threshold valid for every fixed service law in the model, and is the threshold for
-each law with such a singular component.
+Thus $k=o(n^{1/3})$ is the largest growth condition that guarantees independence for every service law in the
+model, and it is the exact threshold for each law with such a singular component.
+\end{theorem}
+
+\begin{theorem}\label{thm:sqrt}
+For every service law in the model there is a constant $c_0>0$ depending only on $\lambda$ and the service law
+such that
+\[
+d_{n,k,k}\ge c_0\min\{1,k^4/n^2\}\quad(2\le k\le n).
+\]
+In particular $d_{n,k,k}\to0$ requires $k=o(\sqrt n)$, whatever the service law.
 \end{theorem}
 
 The hypothesis of the lower bound holds for every law with a positive atom, deterministic service included, and also
 for some laws without atoms; an example is given at the end of Section~\ref{sec:lower}. The symbols are collected in Appendix~\ref{app:symbols}. The upper bound is proved for projections of
 any size: by \eqref{eq:general}, $m$ observed queues are asymptotically independent whenever $m^2k/n\to0$. Whether the
 distance is of smaller order than $k^3/n$ for a particular service law whose pair differences are absolutely
-continuous is not treated here.
+continuous is not treated here. Theorem~\ref{thm:sqrt} bounds any such improvement: Wang et al.\ show for exponential service that two
+stationary queue lengths stay dependent when $k=\Theta(n)$ \cite[Appendix~C]{wang}, and Theorem~\ref{thm:sqrt} shows that the
+workloads of the chosen queues are not asymptotically independent once $k$ is of order $\sqrt n$, for every service law.
 
 The upper bound rests on one observation. Remove every job that hits two or more of the observed queues; the remaining
 streams are independent, and a removed job can change a workload at time $0$ only if it falls in the busy period that
@@ -126,7 +140,7 @@ For $n=1$ or $k=1$, workload independence is exact. With $m=k$ and $(k-1)/(n-1)\
 
 \section{Proof of the lower bound in Theorem~\ref{thm:general}}\label{sec:lower}
 We first count the jobs that hit at least two observed queues, and then show that one such job, arriving when two of
-its queues are empty, produces an event that has probability zero under the product law. Let $H$ count the hits of one job in the first $k$ queues and write $R=\Lambda\Prob(H\ge2)$. With $X=\binom{H}{2}$ and $x=k^2/n$,
+its queues are empty, produces an event that has probability zero under the product law. Throughout this section $2\le k\le n$. Let $H$ count the hits of one job in the first $k$ queues and write $R=\Lambda\Prob(H\ge2)$. With $X=\binom{H}{2}$ and $x=k^2/n$,
 \[
  \E X=\binom{k}{2}\frac{k(k-1)}{n(n-1)}\ge \frac{x^2}{8}.
 \]
@@ -151,10 +165,75 @@ A marginal stationary workload restricted to $(0,\infty)$ has a density bounded 
 A positive atom at $s$ is the case $B=\{0\}$ with $q\ge\Prob(S=s)^2$ for $a<s$. For a nonatomic example, let $S=s+\varepsilon\sum_{j\ge1}B_j5^{-j}$ with independent fair bits $B_j$ and with $s,\varepsilon>0$ chosen so that $\lambda(s+\varepsilon/4)<1$. The expansion in these digits is injective, since the contribution of the first differing digit exceeds the tail. The service law has no atoms, because each prefix of length $j$ has probability $2^{-j}$. Differences of two services are covered at depth $j$ by at most $3^j$ intervals of length $2\varepsilon\sum_{h>j}5^{-h}$. The total lengths tend to zero, and the compact difference set supplies $B$ with $q=1$ for $a<s$.
 
 
+\section{Proof of Theorem~\ref{thm:sqrt}}\label{sec:sqrt}
+We test the observed workloads against a characteristic function of a centred sum and compare its generator under
+the true law and under the product law. For $2\le k\le n$ set
+\[
+ m=\min\{k,\max(2,\lfloor n/k\rfloor)\}.
+\]
+Then $\tfrac12\min\{1,k^2/n\}\le mp\le2$. If $m=k$, use $mp=k^2/n$. Otherwise $\lfloor1/p\rfloor p\ge1/2$ for $p\le1/2$, and $2p\ge1$ for $p\ge1/2$. Also $(m-1)(k-1)/(n-1)\ge mp/4$. In this section let $H$ be the hypergeometric number of recipients of one job in the projection, and let $U=\Law(W_1,\dots,W_m)$ and $I=\Law(W)^{\otimes m}$. Counting specified hits gives
+\[
+ \Lambda \E H=m\lambda,\qquad
+ \Lambda \E[H(H-1)]=\lambda m(m-1)(k-1)/(n-1),
+ \qquad
+ \Lambda \E H^2\le3\lambda m .
+\]
+The final bound uses $(m-1)(k-1)/(n-1)\le mp\le2$.
+
+Use $g(w)=1-e^{-w}$, $\bar g=\E g(W)$, and let $h(w)$ be the one-queue infinitesimal drift of $g$,
+\[
+ h(w)=-g'(w)\ind_{\{w>0\}}+\lambda\E[g(w+S)-g(w)] .
+\]
+This is bounded and $\E h(W)=0$ by stationarity. Equation~\eqref{eq:general} with $m=2$ bounds the absolute covariance of $h(W_i),h(W_j)$ for distinct queues by $C(k-1)/(n-1)$, since the product marginal expectation is zero and the product of these two functions is bounded. Thus $\E[(\sum_j h(W_j))^2]\le C m$ under both $U$ and $I$, using $mp\le2$.
+
+Fix a sufficiently small $t>0$, put $u=t/\sqrt m$, and set
+\[
+ f(\boldsymbol w)=\exp\!\left(iu\sum_{j=1}^m(g(w_j)-\bar g)\right),
+\]
+where $i$ in the exponential is the imaginary unit. Let $G,G_0$ be the workload generators with batch and independent arrivals. The drift of $f$ between arrivals is $-iu f\sum_j g'(w_j)\ind_{\{w_j>0\}}$. For a batch jump the increment of $f$ is $f$ times $e^{iu y}-1$, where $y$ is the sum of the changes in $g$ over its observed recipients. Each change is between $0$ and $1$, so $0\le y\le H$. Since $|e^{iu y}-1-iu y|\le u^2y^2/2$, the generator has the bound
+\[
+ |Gf|\le |u|\left|\sum_{j=1}^m h(w_j)\right|
+         +\tfrac12 u^2\Lambda\E H^2 .
+\]
+Consequently $\E_U|Gf|^2+\E_I|Gf|^2$ is bounded uniformly in $n,k$. Stationarity gives $\E_U Gf=\E_I G_0 f=0$ by integration between jumps and Poisson compensation. All the functions and rates in this stationarity identity are bounded for fixed $n,k$.
+
+Define, with independent $W,S$,
+\[
+ \chi=\E e^{iu(g(W)-\bar g)},\qquad
+ \xi=\E e^{iu(g(W+S)-\bar g)},\qquad
+ z=\xi/\chi-1.
+\]
+The bound $|\chi|\ge1-u^2/2$ follows by taking real parts. In the product law $I$, a specified subset of $\ell$ observed recipients changes the mean of $f$ from $\chi^m$ to $\xi^\ell\chi^{m-\ell}$. The drift terms cancel in $G-G_0$ and $\Lambda\E H=m\lambda$, so
+\begin{equation}
+ \E_I Gf=\chi^m\Lambda\E[(1+z)^H-1-H z].
+ \label{eq:test}
+\end{equation}
+As a function of $u$, the derivative of $z$ at zero is $i\,\E[g(W+S)-g(W)]\ne0$. The expectation is positive because $g$ is strictly increasing, $W$ is finite almost surely and $\Prob(S>0)>0$. Thus $c|u|\le |z|\le C|u|$ for sufficiently small $t$, uniformly in $m$. Since $|\xi|\le1$ and $|\chi|\ge1-u^2/2$, the segment between $1$ and $1+z$ has modulus at most $e^{u^2}$ for $|u|\le1$. Because $H\le m$, Taylor's formula along this segment gives
+\[
+ \left|(1+z)^\ell-1-\ell z-\binom{\ell}{2}z^2\right|
+ \le \binom{\ell}{3}|z|^3 e^{t^2}\qquad (0\le\ell\le m).
+\]
+Write $(\ell)_j=\ell(\ell-1)\cdots(\ell-j+1)$ for falling factorials. For $n\ge3$ the factorial moments give
+\[
+ \frac{\E(H)_3}{\E(H)_2}=\frac{(m-2)(k-2)}{n-2}\le mp\le2.
+\]
+For $n=2$ the third factorial moment is zero. The denominator $\E(H)_2$ is strictly positive since $m,k\ge2$. Taking $t$ small makes the error at most half the main term. Also $|\chi|^m\ge (1-u^2/2)^m\ge1-t^2/2$. Equation~\eqref{eq:test} therefore gives
+\[
+ |\E_I Gf|\ge c |z|^2\Lambda\E(H)_2
+           \ge c t^2 (m-1)(k-1)/(n-1)
+           \ge c t^2 mp .
+\]
+Under a maximal coupling of $U,I$, Cauchy--Schwarz gives
+\[
+ |\E_I Gf-\E_U Gf|
+ \le \big(\sqrt{\E_I|Gf|^2}+\sqrt{\E_U|Gf|^2}\big)\sqrt{\TV(U,I)} .
+\]
+Thus $d_{n,k,k}\ge\TV(U,I)\ge c (mp)^2\ge c_0\min\{1,k^4/n^2\}$. This proves Theorem~\ref{thm:sqrt}.
+
 \section*{Open problems}
 \begin{enumerate}
 \item For a fixed service law whose pair differences are absolutely continuous, find the exact growth of $k$ for
-which $d_{n,k,k}\to0$. The lower bound of Section~\ref{sec:lower} needs a Lebesgue-null set of differences charged by a shared job;
+which $d_{n,k,k}\to0$; by Theorems~\ref{thm:general} and~\ref{thm:sqrt} it lies between $n^{1/3}$ and $n^{1/2}$. The lower bound of Section~\ref{sec:lower} needs a Lebesgue-null set of differences charged by a shared job;
 for such laws a shared job only perturbs a density, and that argument does not apply.
 \item When $k^3/n\to\alpha\in(0,\infty)$ and the singular hypothesis holds, does $d_{n,k,k}$ converge, and to what?
 The proof gives two-sided bounds of order one but no formula for the limit.
@@ -188,9 +267,9 @@ The author holds equity in Heights Labs and in Convex Nexus Capital and has a ma
 These entities are included in the funding declaration above.
 
 \section*{Declaration of generative AI and AI-assisted technologies}
-On 10 December 2026 a Codex agent (OpenAI), working on a list of open problems, proposed Theorem~\ref{thm:general} and
-wrote its proof. In December 2026 Claude Opus~5.5
-(Anthropic), working in Claude Code, checked the proofs in Sections~\ref{sec:upper} and~\ref{sec:lower} line by line and prepared the manuscript. The
+On 10 December 2026 a Codex agent (OpenAI), working on a list of open problems, proposed Theorems~\ref{thm:general}
+and~\ref{thm:sqrt} and wrote their proofs. In December 2026 Claude Opus~5.5
+(Anthropic), working in Claude Code, checked the proofs in Sections~\ref{sec:upper}, \ref{sec:lower} and~\ref{sec:sqrt} line by line and prepared the manuscript. The
 proofs are written out in full and do not rely on computation. The results of Harchol-Balter~\cite{harchol},
 Wang et al.~\cite{wang} and Mohanty et al.~\cite{mohanty} recalled in Section~\ref{sec:intro} are theirs.
 The author chose the line of problems and directed the work, and is responsible for every mathematical claim in the
@@ -204,7 +283,7 @@ simultaneous arrivals, \emph{Advances in Applied Probability} 46 (2014), 812--83
 \bibitem{jinan} R. Jinan, A. Badita, T. Bodas, and P. Parag, Load balancing policies without feedback using timed
 replicas, \emph{Performance Evaluation} 162 (2023), 102381. DOI 10.1016/j.peva.2023.102381.
 \bibitem{mohanty} M. Mohanty, G. Gautam, V. Aggarwal, and P. Parag, Analysis of fork-join scheduling on heterogeneous
-parallel servers, \emph{IEEE/ACM Transactions on Networking} 32 (2024), 4798--4816. DOI 10.1109/TNET.2024.3432183.
+parallel servers, \emph{IEEE/ACM Transactions on Networking} 32 (2024), 4798--4809. DOI 10.1109/TNET.2024.3432183.
 \bibitem{shneer} S. Shneer and A. L. Stolyar, Large-scale parallel server system with multi-component jobs,
 \emph{Queueing Systems} 98 (2021), 21--48. DOI 10.1007/s11134-021-09686-y. \arxiv{2006.11256}.
 \bibitem{wang} W. Wang, M. Harchol-Balter, H. Jiang, A. Scheller-Wolf, and R. Srikant, Delay asymptotics and bounds
@@ -237,7 +316,14 @@ $D$ & mean clearing time from $W+S$, equal to $(\E W+\E S)/(1-\rho)$\\
 $H,X,x,R$ & hits of one job in the first $k$ queues, $\binom H2$, $k^2/n$, rate of multi-hit jobs\\
 $B,a,q,L$ & Lebesgue-null set of differences, service threshold, probability of the service event, workload level\\
 $s,\varepsilon,B_j$ & base service, digit scale and fair bits of the nonatomic example\\
-$c,C$ & positive constants that may vary by occurrence\\
+$p,\ m$ in Section~\ref{sec:sqrt} & $k/n$; number of observed queues chosen there\\
+$U,I$ & law of the observed workloads and the product law\\
+$g,\bar g,h$ & the function $1-e^{-w}$, its stationary mean, its one-queue drift\\
+$G,G_0$ & generators with batch and with independent arrivals\\
+$t,u,f$ & small parameter, $t/\sqrt m$, test function\\
+$\chi,\xi,z$ & characteristic factors of $g(W)$ and $g(W+S)$, and $\xi/\chi-1$\\
+$(\ell)_j$ & falling factorial\\
+$c,C,c_0$ & positive constants that may vary by occurrence\\
 \bottomrule
 \end{longtable}
 \end{document}
