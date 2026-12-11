@@ -8,4 +8,4 @@ In a limited fork–join system, jobs arrive as a Poisson process, and each job 
 
 The paper is `main.pdf`; its LaTeX source is `main.tex`.
 
-DOI: [10.5281/zenodo.25079682](https://doi.org/10.5281/zenodo.25079682) (version 2; version 1 is [10.5281/zenodo.25079154](https://doi.org/10.5281/zenodo.25079154))
+DOI: [10.5281/zenodo.25080474](https://doi.org/10.5281/zenodo.25080474) (version 3; earlier versions [10.5281/zenodo.25079682](https://doi.org/10.5281/zenodo.25079682) and [10.5281/zenodo.25079154](https://doi.org/10.5281/zenodo.25079154))
