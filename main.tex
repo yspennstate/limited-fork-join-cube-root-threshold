@@ -1,0 +1,243 @@
+\documentclass[11pt]{amsart}
+\usepackage[margin=1.15in]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{booktabs}
+\usepackage{longtable}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\newcommand{\arxiv}[1]{\href{https://arxiv.org/abs/#1}{arXiv:#1}}
+\newcommand{\TV}{d_{\mathrm{TV}}}
+\newcommand{\E}{\mathbb E}
+\newcommand{\Prob}{\mathbb P}
+\newcommand{\Law}{\mathcal L}
+\setlength{\emergencystretch}{2.5em}
+
+\begin{document}
+
+\title[The cube-root threshold in limited fork--join queues]{Asymptotic independence of stationary workloads in
+limited fork--join queues: the cube-root threshold}
+\author{Yitzchak Shmalo}
+\address{Einstein Institute of Mathematics and the Rachel and Selim Benin School of Computer Science and Engineering,
+The Hebrew University of Jerusalem, Jerusalem, Israel. Work done while in research partnership with Axia (BRAG Research Partnership).}
+\email{yitzchak.shmalo@mail.huji.ac.il}
+\date{December 2026}
+\subjclass[2020]{60K25, 90B22, 68M20}
+\keywords{fork--join queue, limited fork--join, parallel jobs, asymptotic independence, total variation, stationary workload}
+
+\begin{abstract}
+In a limited fork--join system, jobs arrive as a Poisson process, and each job chooses $k$ of $n$ unit-speed queues
+uniformly at random and brings an independent service requirement to each of them. Harchol-Balter asked how fast $k$
+may grow with $n$ while the stationary workloads of the chosen queues remain asymptotically independent. Wang,
+Harchol-Balter, Jiang, Scheller-Wolf and Srikant proved independence in total variation for $k=o(n^{1/4})$. We show
+that, at fixed load below one and with a finite second service moment, the total variation distance between the joint
+stationary workload of $k$ queues and the product of its marginals is at most $Ck^3/n$, so independence holds for
+$k=o(n^{1/3})$. The exponent cannot be improved for the whole class: when the difference of two independent positive
+service requirements has a nonzero singular component, as for deterministic service, the distance is at least
+$c\min\{1,k^3/n\}$.
+\end{abstract}
+
+\maketitle
+
+\section{Introduction and result}\label{sec:intro}
+Fix a per-queue task rate $\lambda>0$ and a law of a nonnegative service requirement $S$ with $0<\rho=\lambda\E S<1$ and
+$\E S^2<\infty$. Jobs form a Poisson process of rate $\Lambda=n\lambda/k$. Each job independently selects a uniform
+$k$-element subset of $\{1,\ldots,n\}$ and adds independent copies of $S$ to the selected queues. Each workload decreases
+at unit speed while positive. Each marginal is a stable M/G/1 workload. The stationary vector is obtained by starting
+the reflected input processes in the infinite past, since each coordinate has negative net input drift and $n$ is
+finite. Write $W$ for a stationary one-queue workload, $\nu=\Law(W)$ for its law, and $W_i$ for the stationary workload
+of queue $i$. For $1\le m\le n$, set
+\[
+d_{n,k,m}=\TV\!\left(\Law(W_1,\ldots,W_m),\Law(W)^{\otimes m}\right),
+\qquad
+\TV(P,Q)=\sup_A |P(A)-Q(A)|,
+\]
+where $A$ ranges over measurable events. By stationary Poisson sampling and independent uniform routing, the
+pre-arrival workloads seen by a tagged job have the law of the first $k$ coordinates, up to a permutation independent
+of the workloads. So $d_{n,k,k}$ also measures how far the workloads met by an arriving job are from independent.
+
+Harchol-Balter asks how far $k$ can grow while preserving independence \cite[Section~5]{harchol}. Wang et al.\
+establish $k=o(n^{1/4})$ for finite-second-moment service and discuss improved sufficient scales under additional
+moment assumptions \cite[Theorem~1 and Section~5.4]{wang}. For exponential service, they give
+$k=o(n^{1/3}/(\log n)^2)$ and show dependence of two stationary queue lengths for $k=\Theta(n)$
+\cite[Section~5.4 and Appendix~C]{wang}. Mohanty et al.\ establish a fourth-root sufficient scale in a heterogeneous
+system, using a finite-window bound on arrivals that hit multiple observed queues \cite[Theorem~1 and Eq.~(27)]{mohanty}; their numerical comparisons of mean task completion times suggest that the
+independence assumption continues to hold for larger $k$ \cite[Section~VII-A]{mohanty}.
+Shneer and Stolyar give stationary weak convergence for projections of fixed size in a class of multi-component systems
+\cite[Corollary~2]{shneer}. Jinan et al.\ give independence for fixed projections on finite horizons in a
+timed-replication model \cite[Proposition~5]{jinan}. Wright studies joint stationary queue lengths for two exponential
+servers with individual and shared Poisson streams \cite{wright}. Badila et al.\ derive stationary joint workload
+transforms for simultaneous arrivals with ordered service requirements \cite{badila}.
+
+We prove that the fourth root can be replaced by the cube root for every service law with a finite second
+moment, and that the cube root cannot be improved for this class.
+
+\begin{theorem}\label{thm:general}
+There is a constant $C>0$ depending only on $\lambda$ and the service law such that $d_{n,k,k}\le C k^3/n$ for
+$1\le k\le n$. Let $S'$ be an independent copy of $S$. If the law of $S-S'$ conditional on $S,S'>0$ has a nonzero
+singular component with respect to Lebesgue measure, there is a constant $c>0$ depending only on $\lambda$ and the
+service law such that
+\[
+d_{n,k,k}\ge c\min\{1,k^3/n\}\quad(2\le k\le n).
+\]
+Thus $k=o(n^{1/3})$ is the exact threshold valid for every fixed service law in the model, and is the threshold for
+each law with such a singular component.
+\end{theorem}
+
+The hypothesis of the lower bound holds for every law with a positive atom, deterministic service included, and also
+for some laws without atoms; an example is given at the end of Section~\ref{sec:lower}. The symbols are collected in Appendix~\ref{app:symbols}. The upper bound is proved for projections of
+any size: by \eqref{eq:general}, $m$ observed queues are asymptotically independent whenever $m^2k/n\to0$. Whether the
+distance is of smaller order than $k^3/n$ for a particular service law whose pair differences are absolutely
+continuous is not treated here.
+
+The upper bound rests on one observation. Remove every job that hits two or more of the observed queues; the remaining
+streams are independent, and a removed job can change a workload at time $0$ only if it falls in the busy period that
+contains $0$. The time needed to clear the workload found by a Poisson point together with its own requirement has
+mean $(\E W+\E S)/(1-\rho)$, finite under a second moment, and multi-hit jobs reach a given observed queue at rate of order $k^2/n$, which gives $k^3/n$ after a union
+bound over the $k$ queues. For the lower bound, a job hitting two observed queues while both are empty leaves them with
+workloads whose difference lies, with positive probability, in a Lebesgue-null set; independent workloads put no mass
+there, because a stationary workload has a bounded density on $(0,\infty)$. Rather than comparing the systems over a
+finite time window, the argument charges each multi-hit job only for the busy period in which it falls.
+
+\section{Proof of the upper bound in Theorem~\ref{thm:general}}\label{sec:upper}
+We delete the jobs that hit two or more observed queues and bound the probability that the deletion changes the
+workloads at time $0$. For $n\ge2$, the intensity of jobs hitting a specified pair is
+\[
+r_2=\Lambda\frac{k(k-1)}{n(n-1)}
+    =\lambda\frac{k-1}{n-1}.
+\]
+In a projection onto $m$ queues, let $r_m$ be the rate, at a specified observed queue, of arrivals hitting another observed queue as well. The union bound gives $r_m\le (m-1)r_2$. Delete all jobs hitting multiple observed queues. Poisson splitting by the exact projection of a job's mark gives independent singleton streams of rate $\lambda-r_m$. Adding an independent rate-$r_m$ Poisson stream to each of these queues gives independent queues of the original rate $\lambda$. All copies use the same service requirement on each shared singleton arrival, and all other copies have the prescribed independent service marks.
+
+In either comparison (original to singleton-only, or restored to singleton-only), an upper queue has rate $\lambda$ and the deleted points have rate $r_m$. Couple the stationary workloads monotonically by using the two-sided input. If the upper workload differs from the singleton-only workload at time $0$, a deleted point lies in the upper queue's busy period containing $0$. Indeed the workloads agree at a time when the upper queue is empty and thereafter evolve identically until the next deleted point. Stable one-queue input has finite busy intervals almost surely. At a deleted point adjoined at time $-t$, with $t\ge0$, the law of the upper queue immediately before the point is that of $W$. Its future input is an ordinary rate-$\lambda$ Poisson stream with independent service requirements. If the point lies in the busy period containing $0$, the upper queue started immediately after that point remains busy for at least $t$. For initial workload $y\ge0$, the mean clearing time with this input is $y/(1-\rho)$, by the expected work in successive generations of arrivals while serving the initial work and its descendants. The mean stationary workload is finite and equals $\lambda \E S^2/[2(1-\rho)]$ by the M/G/1 workload formula (also given through its busy-period consequence in \cite[Eq.~(22)]{wang}). The Poisson insertion formula and the tail integral give
+\[
+\Prob(\text{workloads differ at }0)
+\le r_m\int_0^\infty \Prob(\text{clearing time from }W+S\ge t)\,dt
+= r_m D,
+\]
+with $D=(\E W+\E S)/(1-\rho)$,
+where the adjoined $S$ is independent of $W$. Taking the union bound over queues in each comparison and applying the triangle inequality proves the useful bound
+\begin{equation}
+ d_{n,k,m}\le 2D m(m-1)\lambda\frac{k-1}{n-1}.
+ \label{eq:general}
+\end{equation}
+For $n=1$ or $k=1$, workload independence is exact. With $m=k$ and $(k-1)/(n-1)\le k/n$, \eqref{eq:general} gives the upper bound of Theorem~\ref{thm:general}.
+
+\section{Proof of the lower bound in Theorem~\ref{thm:general}}\label{sec:lower}
+We first count the jobs that hit at least two observed queues, and then show that one such job, arriving when two of
+its queues are empty, produces an event that has probability zero under the product law. Let $H$ count the hits of one job in the first $k$ queues and write $R=\Lambda\Prob(H\ge2)$. With $X=\binom{H}{2}$ and $x=k^2/n$,
+\[
+ \E X=\binom{k}{2}\frac{k(k-1)}{n(n-1)}\ge \frac{x^2}{8}.
+\]
+Given that a specified pair is hit, another pair shares one vertex with it in at most $2(k-2)$ cases, and is disjoint in at most $\binom{k-2}{2}$ cases. For an overlapping pair the conditional probability is at most $k/n$, and for a disjoint pair it is at most $(k/n)^2$. These bounds follow by sampling the remaining $k-2$ recipients without replacement from the other $n-2$ servers. A term with too few servers is zero. By expanding $X^2$,
+\[
+ \E X^2\le \E X(1+2x+x^2/2).
+\]
+Cauchy--Schwarz and $\Prob(H\ge2)\le\E X$ imply
+\begin{equation}
+ \frac{\lambda}{32}\min\{k^3/n,n/k\}
+ \le R\le \frac{\lambda}{2}\frac{k^3}{n}.
+ \label{eq:R}
+\end{equation}
+For the lower bound, use $(1+2x+x^2/2)\le(1+x)^2$ and split at $x=1$.
+
+Let $B\subset\mathbb R$ be a Borel Lebesgue-null set with $\Prob(S,S'>0,\ S-S'\in B)>0$. Choose $a>0$ so that $q=\Prob(S,S'>a,\ S-S'\in B)>0$, and choose $L>0$ with $\Prob(W>L)\le1/4$. When the first multi-hit job of the projection in $(-a,0]$ exists, select the first two of its observed recipients in index order. Its time and routing mark are independent of the input up to $-a$. Conditional on them, the two selected workloads at time $-a-L$ are both at most $L$ with probability at least $1/2$. Impose no arrivals to the selected pair in $(-a-L,-a]$, with probability at least $e^{-2\lambda L}$. Impose no singleton-stream arrivals to the pair between $-a$ and the selected job, with conditional probability at least $e^{-2\lambda a}$ by Poisson splitting. There are no earlier multi-hit jobs in that interval by the selection rule. Impose no arrivals to the pair after the selected job through time $0$, with conditional probability at least $e^{-2\lambda a}$ by independent Poisson increments after the first multi-hit. These conditional estimates hold given the preceding restrictions because the stationary initial workloads precede all specified increments, singleton streams are independent of multi-hit streams, and the post-selection increments are fresh. Independently, with probability $q$ the two service requirements exceed $a$ and their difference belongs to $B$. The pair is then empty just before the job and has strictly positive workloads at time $0$ whose difference belongs to $B$. The resulting probability is at least
+\[
+ (1-e^{-aR})\,\frac12 e^{-2\lambda(L+2a)}q .
+\]
+A marginal stationary workload restricted to $(0,\infty)$ has a density bounded by $\lambda$. Indeed, for a Borel set $A\subset(0,\infty)$, each stretch between jumps spends at most $|A|$ units of time there, where $|A|$ is its Lebesgue measure. The expected number of stretches in an interval of length $T$ is at most $1+\lambda T$. Stationarity gives $\Prob(W\in A)\le(\lambda+1/T)|A|$, and letting $T$ increase gives the bound. Under independent marginals, the probability that two strictly positive workloads have a difference in $B$ is therefore zero, by conditioning on either workload. Equation~\eqref{eq:R}, the inequality $n/k\ge1$, and concavity of $z\mapsto1-e^{-az}$ give the lower bound of Theorem~\ref{thm:general}.
+
+A positive atom at $s$ is the case $B=\{0\}$ with $q\ge\Prob(S=s)^2$ for $a<s$. For a nonatomic example, let $S=s+\varepsilon\sum_{j\ge1}B_j5^{-j}$ with independent fair bits $B_j$ and with $s,\varepsilon>0$ chosen so that $\lambda(s+\varepsilon/4)<1$. The expansion in these digits is injective, since the contribution of the first differing digit exceeds the tail. The service law has no atoms, because each prefix of length $j$ has probability $2^{-j}$. Differences of two services are covered at depth $j$ by at most $3^j$ intervals of length $2\varepsilon\sum_{h>j}5^{-h}$. The total lengths tend to zero, and the compact difference set supplies $B$ with $q=1$ for $a<s$.
+
+
+\section*{Open problems}
+\begin{enumerate}
+\item For a fixed service law whose pair differences are absolutely continuous, find the exact growth of $k$ for
+which $d_{n,k,k}\to0$. The lower bound of Section~\ref{sec:lower} needs a Lebesgue-null set of differences charged by a shared job;
+for such laws a shared job only perturbs a density, and that argument does not apply.
+\item When $k^3/n\to\alpha\in(0,\infty)$ and the singular hypothesis holds, does $d_{n,k,k}$ converge, and to what?
+The proof gives two-sided bounds of order one but no formula for the limit.
+\item Can the second-moment assumption be dropped or weakened? Section~\ref{sec:upper} uses it only through $\E W<\infty$, which
+makes the mean clearing time $D$ finite; with $\E S^2=\infty$ the charge per multi-hit job is infinite in mean.
+\item Do the conclusions hold for heterogeneous servers or non-uniform routing, as in the setting of
+Mohanty et al.~\cite{mohanty}? The deletion argument needs the rate of multi-hit jobs at each observed queue and a
+finite mean clearing time there; the lower bound needs a positive rate of pairs of empty queues hit together.
+\end{enumerate}
+
+\section*{Code and data availability}
+The paper uses no data and no computer code. All computations are written out in the proofs.
+
+\section*{Acknowledgements and funding}
+This paper is part of a broader research project on proving open problems with AI systems. The work was done by AI agents,
+Claude (Anthropic) and Codex (OpenAI), connected to Math Brain~\cite{MathBrainRepo} and working together inside the Brain
+framework~\cite{BrainFramework}, a shared, persistent memory in which the agents record claims, proofs, failed attempts and
+methods, retrieve one another's results, coordinate who works on what, and audit each other's work. For more on the Brain
+and Math Brain, see the Math Brain paper~\cite{MathBrainPaper}, the Math Brain repository~\cite{MathBrainRepo} and the
+Brain framework repository~\cite{BrainFramework}.
+
+The research presented in this paper was supported by the European Research Council (ERC) under the European Union's
+Horizon Europe research and innovation program (grant agreement No.~101041711), by the Simons Foundation as part of
+the Collaboration on the Mathematical and Scientific Foundations of Deep Learning, by Heights Labs, by Convex Nexus
+Capital, by the Israel Science Foundation (grant number 2258/19), by the Israel Science Foundation (ISF Grant
+4101/25), and by Axia through the BRAG Research Partnership. Computational resources were provided in part by Google
+Cloud through its education credits program (credit 530550103).
+
+\section*{Declaration of competing interest}
+The author holds equity in Heights Labs and in Convex Nexus Capital and has a management role at Convex Nexus Capital.
+These entities are included in the funding declaration above.
+
+\section*{Declaration of generative AI and AI-assisted technologies}
+On 10 December 2026 a Codex agent (OpenAI), working on a list of open problems, proposed Theorem~\ref{thm:general} and
+wrote its proof. In December 2026 Claude Opus~5.5
+(Anthropic), working in Claude Code, checked the proofs in Sections~\ref{sec:upper} and~\ref{sec:lower} line by line and prepared the manuscript. The
+proofs are written out in full and do not rely on computation. The results of Harchol-Balter~\cite{harchol},
+Wang et al.~\cite{wang} and Mohanty et al.~\cite{mohanty} recalled in Section~\ref{sec:intro} are theirs.
+The author chose the line of problems and directed the work, and is responsible for every mathematical claim in the
+paper, for any remaining error, and for decisions concerning its dissemination.
+
+\begin{thebibliography}{99}
+\bibitem{badila} E. S. Badila, O. J. Boxma, J. A. C. Resing, and E. M. M. Winands, Queues and risk models with
+simultaneous arrivals, \emph{Advances in Applied Probability} 46 (2014), 812--831. DOI 10.1239/aap/1409319561.
+\bibitem{harchol} M. Harchol-Balter, Open problems in queueing theory inspired by datacenter computing,
+\emph{Queueing Systems} 97 (2021), 3--37. DOI 10.1007/s11134-020-09684-6.
+\bibitem{jinan} R. Jinan, A. Badita, T. Bodas, and P. Parag, Load balancing policies without feedback using timed
+replicas, \emph{Performance Evaluation} 162 (2023), 102381. DOI 10.1016/j.peva.2023.102381.
+\bibitem{mohanty} M. Mohanty, G. Gautam, V. Aggarwal, and P. Parag, Analysis of fork-join scheduling on heterogeneous
+parallel servers, \emph{IEEE/ACM Transactions on Networking} 32 (2024), 4798--4816. DOI 10.1109/TNET.2024.3432183.
+\bibitem{shneer} S. Shneer and A. L. Stolyar, Large-scale parallel server system with multi-component jobs,
+\emph{Queueing Systems} 98 (2021), 21--48. DOI 10.1007/s11134-021-09686-y. \arxiv{2006.11256}.
+\bibitem{wang} W. Wang, M. Harchol-Balter, H. Jiang, A. Scheller-Wolf, and R. Srikant, Delay asymptotics and bounds
+for multitask parallel jobs, \emph{Queueing Systems} 91 (2019), 207--239. DOI 10.1007/s11134-018-09597-5.
+\arxiv{1710.00296}.
+\bibitem{wright} P. E. Wright, Two parallel processors with coupled inputs, \emph{Advances in Applied Probability} 24
+(1992), 986--1007. DOI 10.2307/1427722.
+\bibitem{MathBrainRepo} Y.~Shmalo, \emph{Math Brain: public snapshot, code and tests}, 2026,
+\url{https://github.com/yspennstate/math-brain-public/tree/5427734deee9be643d6dfbdd5e7d4baeeefe4a4a}.
+\bibitem{MathBrainPaper} Y.~Shmalo, \emph{Math Brain: shared, auditable memory for multi-agent mathematical
+research}, 2026, \url{https://doi.org/10.5281/zenodo.24150837}; source at
+\url{https://github.com/yspennstate/math-brain-public/tree/5427734deee9be643d6dfbdd5e7d4baeeefe4a4a/papers/math-brain-2026-10-24}.
+\bibitem{BrainFramework} Y.~Shmalo, \emph{Brain Framework}, public software repository, 2026,
+\url{https://github.com/yspennstate/brain-framework-public/tree/46b935d26d5a2893f7790b60466387dd8da47ef5}.
+\end{thebibliography}
+
+\appendix
+\section{Table of symbols}\label{app:symbols}
+\begin{longtable}{p{0.24\linewidth}p{0.68\linewidth}}
+\toprule
+Symbol & Meaning\\
+\midrule
+$n,k,m$ & number of servers, job size, number of observed queues\\
+$\lambda,\Lambda,\rho$ & per-queue task rate, job rate $n\lambda/k$, load $\lambda\E S$\\
+$S,S'$ & service requirement and an independent copy\\
+$W,W_i,\nu$ & one-queue stationary workload, workload of queue $i$, law of $W$\\
+$d_{n,k,m},\TV$ & distance of $m$ observed workloads from their product law; total variation\\
+$r_2,r_m$ & rate of jobs hitting a given pair; rate at an observed queue of arrivals that also hit another observed queue\\
+$D$ & mean clearing time from $W+S$, equal to $(\E W+\E S)/(1-\rho)$\\
+$H,X,x,R$ & hits of one job in the first $k$ queues, $\binom H2$, $k^2/n$, rate of multi-hit jobs\\
+$B,a,q,L$ & Lebesgue-null set of differences, service threshold, probability of the service event, workload level\\
+$s,\varepsilon,B_j$ & base service, digit scale and fair bits of the nonatomic example\\
+$c,C$ & positive constants that may vary by occurrence\\
+\bottomrule
+\end{longtable}
+\end{document}
