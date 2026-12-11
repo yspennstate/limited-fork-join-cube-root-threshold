@@ -1,6 +1,6 @@
 \documentclass[11pt]{amsart}
 \usepackage[margin=1.15in]{geometry}
-\usepackage{amsmath,amssymb,amsthm}
+\usepackage{amsmath,amssymb,amsthm,mathrsfs}
 \usepackage{booktabs}
 \usepackage{longtable}
 \usepackage[hidelinks]{hyperref}
@@ -41,7 +41,7 @@ service requirements has a nonzero singular component, as for deterministic serv
 $c\min\{1,k^3/n\}$. For every service law the distance is at least $c\min\{1,k^4/n^2\}$, so no law gives
 independence beyond $k=o(n^{1/2})$. When $k^3/n\to\alpha$, the distance converges to $1-\exp(-\lambda\alpha\sigma_*/2)$, where $\sigma_*$ measures
 the singular part of the response of two queues to one shared job.
-More generally, for each integer $r\ge2$, if the differences of fewer than $r$ independent positive service requirements have densities, then at the scale $k^{2r-1}/n^{r-1}$ the singular mass of the joint workload law relative to the product is governed by the singular part of the differences of $r$ of them.
+For each $r\ge2$, when the differences of fewer than $r$ independent positive service requirements have densities, the singular part of the order-$r$ differences determines the limiting singular mass at the scale $k^{2r-1}/n^{r-1}$. For service laws with an exponentially weighted square-integrable density, including bounded laws with a square-integrable density and finite mixtures of exponential laws, independence holds exactly when $k=o(\sqrt n)$, and the distance has an explicit Gaussian limit when $k/\sqrt n$ converges.
 \end{abstract}
 
 \maketitle
@@ -152,10 +152,32 @@ Fix $r\ge2$ and suppose that this condition on service differences holds at ever
 \end{equation}
 \end{theorem}
 
+For service laws with an exponentially weighted square-integrable density the square root is the exact threshold, and the distance has an explicit limit at that scale.
+
+\begin{theorem}\label{thm:phase}
+Let $a_S(b)=\E[e^{bS}]$ and $\delta_S(b)=\lambda(a_S(b)-1)-b$. Suppose that the restriction of the service law to $(0,\infty)$ has density $f_S$ and that for some $b>0$
+\begin{equation}
+ \int_0^\infty e^{2bx}f_S(x)^2\,dx<\infty,
+ \qquad \delta_S(b)<0<\delta_S(2b),
+ \label{eq:density-assumptions}
+\end{equation}
+where the last quantity may be infinite. Then $d_{n,k,k}\to0$ if and only if $k=o(\sqrt n)$. The condition includes bounded-support laws with square-integrable positive-service density, finite mixtures of exponential laws, and finite mixtures of Erlang laws with a common phase rate.
+\end{theorem}
+
+\begin{theorem}\label{thm:square-root-limit}
+Assume \eqref{eq:density-assumptions} and use the coupled workloads $U_t^+,U_t$ of Theorem~\ref{thm:supercritical}. Their signed difference of laws has a density $\psi_t$ relative to $\nu$ in $L_0^2(\nu)$, the space of square-integrable functions of $\nu$-mean zero. Let $c_\ell$ be the eigenvalues, counted with multiplicity, of the positive trace-class operator on this space with form $\lambda\int_0^\infty\langle f,\psi_t\rangle^2\,dt$ for the $L^2(\nu)$ inner product. If $p=k/n\to0$, $1\le m\le k$, and $mp\to\beta\in(0,\infty)$, then
+\[
+ d_{n,k,m}\longrightarrow
+ \TV\!\left(\bigotimes_{\ell\ge1}\mathcal N(0,1+\beta c_\ell),
+            \bigotimes_{\ell\ge1}\mathcal N(0,1)\right)\in(0,1).
+\]
+In particular, for $m=k$ and $k/\sqrt n\to c\in(0,\infty)$, the parameter is $\beta=c^2$.
+\end{theorem}
+
 The hypothesis of the lower bound in Theorem~\ref{thm:general} holds for every law with a positive atom, deterministic service included, and also
 for some laws without atoms; an example is given at the end of Section~\ref{sec:lower}. The symbols are collected in Appendix~\ref{app:symbols}. The upper bound is proved for projections of
 any size: by \eqref{eq:general}, $m$ observed queues are asymptotically independent whenever $m^2k/n\to0$. For a law whose pair differences are absolutely continuous, Theorem~\ref{thm:critical-limit} gives
-independence throughout $k=O(n^{1/3})$; how far beyond the cube root such a law stays independent is left open, although Theorem~\ref{thm:higher-differences} shows that a singular component of higher-order differences already forces dependence below the square root.
+independence throughout $k=O(n^{1/3})$; how far beyond the cube root such a law stays independent is answered by Theorem~\ref{thm:phase} under \eqref{eq:density-assumptions} and is otherwise open, although Theorem~\ref{thm:higher-differences} shows that a singular component of higher-order differences already forces dependence below the square root.
 Theorem~\ref{thm:sqrt} bounds that range: Wang et al.\ show for exponential service that two
 stationary queue lengths stay dependent when $k$ is of order $n$ \cite[Appendix~C]{wang}, and Theorem~\ref{thm:sqrt} shows that the
 workloads of the chosen queues are not asymptotically independent once $k$ is of order $\sqrt n$, for every service law.
@@ -520,14 +542,259 @@ and at most the same expression with an error $o(1)+\lambda A_{r,n}D(T)/(r-1)!$ 
 
 For the Salem law of Theorem~\ref{thm:higher-differences}, the limit in \eqref{eq:stationary-singular-mass} is strictly positive when $0<\alpha<\infty$. More generally, when the order-$r$ service difference law has a nonzero singular part, $A_{r,n}\to\infty$ and $k/n\to0$, the certificate count in the preceding section gives $s^\perp_{n,k,k}\to1$, since the certificate event lies in a product-null set. In full routing with deterministic service and $k=n\ge2$, all workloads are equal almost surely and $s^\perp_{n,k,k}=\rho$. Indeed, the positive diagonal has product probability zero and the empty vector has product probability $(1-\rho)^k>0$.
 
+\section{A bounded number of exponential phases: sufficiency}\label{sec:phases}
+For the common-rate Erlang-mixture case of Theorem~\ref{thm:phase}, there is a proof using phase counts. Suppose $S$ is a sum of $K$ independent rate-$\mu$ exponentials, with $K$ a bounded positive integer random variable independent of the exponential phases. First-come-first-served service gives an equivalent process that counts remaining phases at each queue. Each arrival adds an independent copy of $K$, and each queue has a rate-$\mu$ potential completion clock, decrementing its phase count by one while positive. The clocks are independent of each other and of the marked job process. Conditional on the vector of phase counts at time $0$, the workloads are sums of that many independent rate-$\mu$ exponentials, independently at the queues. Indeed, put future arrivals behind the customers already present. Until those customers depart, the successive future potential completion intervals give the duration of each remaining phase, including the residual phase at time $0$. The memoryless property at each phase start gives the prescribed independent service phases. This defines the same workload kernel for the actual, independent, and comparison phase-count laws. Total variation cannot increase under that kernel.
+
+Let $\pi$ be the marginal stationary phase-count law, with masses $\pi_j$ for $j\ge0$. The phase count is stable by its negative drift away from zero. Let $d$ be the largest value of $K$, and set $a_j=(\lambda/\mu)\Prob(K\ge j)$ for $1\le j\le d$. Balancing crossings between phase counts $x-1$ and $x$ gives
+\begin{equation}
+ \pi_x=\sum_{j=1}^{\min(d,x)}a_j\pi_{x-j}\qquad (x\ge1),
+ \qquad \pi_0=1-\sum_{j=1}^d a_j=1-\rho ,
+ \label{eq:phase-tail}
+\end{equation}
+where the formula at zero follows by summing the recurrence. Let $b_*>1$ be the unique solution to $\sum_{j=1}^d a_j b_*^j=1$, since the sum is strictly increasing and starts at $\rho<1$ at $1$. For $x\ge d$, $b_*^x\pi_x$ is a convex combination of its $d$ preceding values by \eqref{eq:phase-tail}. Since the first $d$ values are strictly positive, induction gives constants $c,C>0$ with $c b_*^{-x}\le\pi_x\le Cb_*^{-x}$ for every $x\ge0$. In addition, with $a(b)=\E[b^K]$,
+\[
+ \delta(b):=\lambda(a(b)-1)+\mu(b^{-1}-1)
+ =\mu(1-b^{-1})\left(\sum_{j=1}^d a_j b^j-1\right)<0
+ \qquad (1<b<b_*).
+\]
+
+\subsection{Replacing fixed-size routing}\label{sec:routing-entropy}
+Write $p=k/n$. For the comparison, each job selects queues by independent Bernoulli-$p$ indicators at the original rate $\lambda/p$. First compare the two input laws projected onto $m$ queues over a window of length $T$. If $0<p<1$ and $m<n$, after $j$ indicators of the original mark are revealed, with sum $Z_j$, the next success probability is $(k-Z_j)/(n-j)$. The divergence of a Bernoulli law with parameter $q$ from one with parameter $p$ is at most $(q-p)^2/[p(1-p)]$, by $\log u\le u-1$ with endpoint values by continuity. Under fixed-size routing,
+\[
+ \E Z_j=jp,\qquad
+ \Var(Z_j)=jp(1-p)(n-j)/(n-1).
+\]
+The latter follows from covariance $-p(1-p)/(n-1)$ of two distinct indicators. The chain rule for relative entropy thus bounds the mark divergence by
+\[
+ \sum_{j=0}^{m-1}\frac{j}{(n-1)(n-j)}
+ \le \frac{m(m-1)}{2(n-1)(n-m+1)}.
+\]
+Averaging the sum of mark divergences over the common Poisson job count multiplies this bound by $T\lambda/p$. With $m=k=o(\sqrt n)$ and $T$ a fixed constant times $\log(n+1)$, this divergence tends to zero. Pinsker's inequality gives the finite-window comparison from empty initial conditions for both workloads with common service marks and phase counts with common completion clocks.
+
+In both routing models the marginal phase-count law is $\pi$. Couple a stationary queue to the same queue started empty at time $-T$. They coincide at time $0$ unless the stationary queue remains busy throughout. For $1<b<b_*$ the latter event has probability at most
+\[
+ \E[b^{Q}]e^{T\delta(b)},
+\]
+where $Q\sim\pi$ is independent of future inputs. Indeed on the event in question the initial count plus the sum of arriving phase counts minus potential completion points is positive at time $0$. The exponent has negative coefficient and the moment is finite. A union bound over $m\le n$ makes the coalescence error vanish when the constant in $T$ is sufficiently large. Thus the stationary phase-count laws for the original and Bernoulli routes approach each other in total variation when $k=o(\sqrt n)$.
+
+\subsection{Removing the common job environment}
+In the Bernoulli model let $\mathcal A$ be the Poisson job epochs up to time $0$ and let $\pi_{\mathcal A}$ be the conditional one-queue phase-count law. Conditional on $\mathcal A$, the queues are independent with that law. We show, uniformly as $p\downarrow0$, that
+\begin{equation}
+ \E\!\left[\chi^2(\pi_{\mathcal A},\pi)\right]\le C p,\qquad
+ \chi^2(\eta,\pi)=\sum_{j\ge0}\frac{(\eta_j-\pi_j)^2}{\pi_j}.
+ \label{eq:chi}
+\end{equation}
+Let $P_t$ be the stationary one-queue transition semigroup and let $\pi^{[2]}$ be the joint stationary law of two Bernoulli-routed phase counts $(Q_1,Q_2)$. Their shared arrivals have rate $r=\lambda p$. Relative to the generator $\mathcal L_0$ of two independent queues, the joint generator is
+\[
+ \mathcal L_r=\mathcal L_0+r\Delta_1\Delta_2,\qquad
+ \Delta_i f(\boldsymbol q)=\E[f(\boldsymbol q+K\boldsymbol e_i)-f(\boldsymbol q)],
+\]
+where $\boldsymbol e_i$ is the unit vector in coordinate $i$. Singleton rates are $\lambda-r$ and a shared arrival uses independent copies of $K$, which gives this identity.
+
+For $g$ in the square-integrable space $L^2(\pi)$,
+\[
+ \Var_\pi(g)\le \sum_{x\ge0}\pi_x |g(x)-g(0)|^2
+ \le C\sum_{x\ge1}\pi_x|g(x)-g(x-1)|^2.
+\]
+For the second inequality, replace $\pi_x$ by the comparable weight $b_*^{-x}$. Write $b_*^{-x/2}(g(x)-g(0))$ as the convolution of $b_*^{-j/2}(g(j)-g(j-1))$, $j\ge1$, with the summable sequence $b_*^{-\ell/2}$, $\ell\ge0$. The triangle inequality in the square-summable sequence norm gives the estimate. The Dirichlet form of the one-queue generator is half the stationary sum of squared jump increments times their rates, by stationarity, and is at least $\mu/2$ times the last sum. The finite shifts in the generator are bounded operators on $L^2(\pi)$ by comparability with $b_*^{-x}$. Differentiating the squared norm along $P_t$ gives, for some $\gamma>0$ independent of $p$,
+\[
+ \|P_t g-\pi g\|_{L^2(\pi)}\le e^{-\gamma t}\|g-\pi g\|_{L^2(\pi)}.
+\]
+Here $\pi g$ is the $\pi$-mean. Let $f_j(x)=\ind_{\{x=j\}}/\sqrt{\pi_j}$, an orthonormal basis. The evaluation functional $\Delta h(x)=\E[h(x+K)-h(x)]$ annihilates constants and has squared $L^2(\pi)$ dual norm
+\[
+ \pi_x^{-1}+\sum_{j=1}^d\frac{\Prob(K=j)^2}{\pi_{x+j}}\le C b_*^x.
+\]
+The contraction and Parseval's identity give
+\begin{equation}
+ \sum_{j\ge0}|\Delta P_t f_j(x)|^2\le C e^{-2\gamma t} b_*^x.
+ \label{eq:eval}
+\end{equation}
+Set $b_0=\sqrt{b_*}$ and $V(x,y)=b_0^{x+y}$. Directly from the two-queue generator,
+\[
+ \frac{\mathcal L_r V(x,y)}{V(x,y)}=
+ 2\delta(b_0)+r(a(b_0)-1)^2
+ +\mu(1-b_0^{-1})(\ind_{\{x=0\}}+\ind_{\{y=0\}}).
+\]
+Since $\delta(b_0)<0$, for all sufficiently small $r$ the sum of the first two terms is bounded above by a negative constant. The expectation of $V(\ind_{\{x=0\}}+\ind_{\{y=0\}})$ is uniformly bounded by twice the marginal moment $\E[b_0^Q]$. Applying stationarity first to $\min(V,M)$ is legitimate because rates are bounded and the function is bounded. Concavity gives $\mathcal L_r\min(V,M)\le\ind_{\{V\le M\}}\mathcal L_r V$, using the supporting slope $1$ at equality. Monotone convergence then gives $\sup_{p\ \mathrm{small}}\E_{\pi^{[2]}}V<\infty$.
+
+For each fixed $j$, differentiate
+\[
+ F_j(t)=\E_{\pi^{[2]}}[P_t f_j(Q_1)P_t f_j(Q_2)].
+\]
+The functions and generators are bounded for fixed $j$. Stationarity and the generator difference give
+\[
+ F_j'(t)=-r\,\E_{\pi^{[2]}}[\Delta P_t f_j(Q_1)\Delta P_t f_j(Q_2)].
+\]
+As $t\to\infty$, pointwise convergence of $P_t f_j$ follows from its $L^2(\pi)$ convergence and $\pi_x>0$ for every $x$. Dominated convergence for this fixed bounded function yields $F_j(\infty)=(\pi f_j)^2$. Moreover, conditional independence identifies $F_j(0)-F_j(\infty)$ with $\Var(\pi_{\mathcal A} f_j)$. Cauchy--Schwarz over $j$ and \eqref{eq:eval} bound the sum of absolute products in the integral by $C e^{-2\gamma t} V(Q_1,Q_2)$. Its integral and expectation are finite uniformly for small $p$. Summing thus gives \eqref{eq:chi}.
+
+The relative entropy of the stationary Bernoulli phase-count vector of size $k$ from $\pi^{\otimes k}$ is at most $k\E[D_{\mathrm{KL}}(\pi_{\mathcal A}\Vert\pi)]$ by convexity and the product rule. The inequality $D_{\mathrm{KL}}\le\chi^2$ follows from $\log u\le u-1$. Pinsker's inequality and \eqref{eq:chi} now give an upper bound $C\sqrt{kp}$. For $k=o(\sqrt n)$ this tends to zero, proving sufficiency in Theorem~\ref{thm:phase} by the fixed-size routing comparison and the workload kernel.
+
+\section{Weighted square-integrable service densities: sufficiency}\label{sec:weighted}
+Fix $b$ satisfying \eqref{eq:density-assumptions}. Initially take $\Prob(S=0)=0$. The last part of the proof allows zero service.
+
+\subsection{Stationary densities and exponential moments}
+Write $\nu_0=\nu(\{0\})>0$ and let $f_\nu$ be the density of $\nu$ on $(0,\infty)$. Positive-level crossing gives, for almost every $x>0$,
+\[
+ f_\nu(x)=\lambda\nu_0\Prob(S>x)
+      +\lambda\int_0^x f_\nu(x-y)\Prob(S>y)\,dy .
+\]
+For this identity, apply stationarity to a workload test function given by the integral from $0$ to the workload of a continuous compactly supported function on $(0,\infty)$. Its deterministic drift contributes the negative of that integrand at positive workloads, and its jump drift integrates the integrand over the levels crossed by the arrival. Fubini gives the displayed equality. Write $g_S(y)=\lambda\Prob(S>y)$ for $y>0$. Since its integral is $\rho<1$, iteration in Lebesgue $L^1$ gives
+\[
+ f_\nu=\nu_0\sum_{j\ge1}g_S^{*j},
+\]
+where $g_S^{*j}$ is the $j$-fold convolution on the positive half-line. The remainder after $j$ iterations is bounded in $L^1$ by $\rho^j\|f_\nu\|_{L^1}$. The tilted kernel has integral $\int_0^\infty e^{by}g_S(y)\,dy=\lambda(a_S(b)-1)/b<1$. By Tonelli's theorem and the convolution identity for the exponential weight, $\int e^{bx}\nu(dx)<\infty$.
+
+By monotone convergence as $d$ increases to the essential supremum of $S$, there is a finite $d>0$ below that supremum with $\lambda(\E[e^{2b(S\wedge d)}]-1)>2b$. The capped law has $\lambda(\E[e^{b(S\wedge d)}]-1)<b$. Strict convexity gives a unique positive root $\theta_d\in(b,2b)$ of $\lambda(\E[e^{\theta_d(S\wedge d)}]-1)=\theta_d$. Its workload density satisfies the convolution series above with the kernel $g_S(y)\ind_{\{y<d\}}$ and its own positive idle mass. In particular, the original workload density dominates a positive constant times the capped workload density, by termwise comparison and the ratio of idle masses. For the capped law the tilted kernel $\lambda e^{\theta_d y}\Prob(S>y)\ind_{\{y<d\}}$ integrates to one. At $x>d$, its tilted workload density is the average of its values at $x-y$ under this kernel. On $(0,d]$ the tilted density is bounded above and below by positive constants: the capped workload density is at most $\lambda$, as in Section~\ref{sec:lower}, and at least $\lambda\Prob(S>d)$ times its idle mass, by the first term of its convolution series. Iterate the averaging with independent steps until the remaining argument is in $(0,d]$. The exit occurs almost surely by the positive step mean, and all arguments after a step have densities. Before exit the tilted density is bounded on $[0,x]$ by $\lambda e^{\theta_d x}$, so dominated convergence yields the needed lower bound for the original law,
+\begin{equation}
+ f_\nu(x)\ge c e^{-\theta_d x}\quad\text{for almost every }x>0.
+ \label{eq:workload-tail}
+\end{equation}
+
+In the Bernoulli model with $p=k/n$ let $\nu^{[2]}$ be the joint stationary law of two workloads. Its shared arrival rate is $r=\lambda p$. For $V(x,y)=e^{b(x+y)}$, the pair generator $\mathcal G_r$ satisfies
+\[
+ \frac{\mathcal G_r V(x,y)}{V(x,y)}
+ =2\delta_S(b)+r(a_S(b)-1)^2+b(\ind_{\{x=0\}}+\ind_{\{y=0\}}).
+\]
+For sufficiently small $p$, the sum of the first two terms is bounded above by a strictly negative constant. Instead of assuming integrability of $V$, apply stationarity to the bounded concave function of $V$ given by $M(1-e^{-V/M})$ for $M>0$. Its flow derivative is bounded and its jump drift is at most $e^{-V/M}$ times the jump drift of $V$. Hence the stationary expectation of $Ve^{-V/M}$ is bounded by a constant times the expectation of $V(\ind_{\{x=0\}}+\ind_{\{y=0\}})$, which is at most $2\int e^{bx}\nu(dx)$. Monotone convergence gives $\sup_{p\ \mathrm{small}}\int V\,d\nu^{[2]}<\infty$.
+
+\subsection{Smoothing an inserted arrival}
+Given the job epochs $\mathcal A$ through time $0$, let $\nu_{\mathcal A}$ be the conditional workload law. Let $\mathcal F_s$ be the sigma field generated by the job epochs through time $s$ and let $L_s=\E[e^{bW_1(s^-)}\mid\mathcal F_{s^-}]$. The filtered workload ages deterministically between epochs, so its pre-arrival moment uses a predictable version. Conditional independent replicas and the pair moment bound give $\E[L_s^2]\le C$ at each fixed $s$. They also give $\E[L_{\mathcal A}^2]\le C$ for $L_{\mathcal A}=\int e^{bx}\nu_{\mathcal A}(dx)$.
+
+At a positive workload at time zero, there is a last routed epoch $s\le0$. The workload equals $W_1(s^-)+S+s$ when this epoch is the last. Conditional on the epochs, $W_1(s^-)$, selection at $s$, and its fresh service mark are mutually independent and the pre-arrival moment is $L_s$. Put $B_b=\|e^{b\,\cdot} f_S\|_{L^2(dx)}$, extending $f_S$ by zero to the real line. Throughout this section the weighted density norm of a positive-workload sublaw is the Lebesgue $L^2$ norm of its density multiplied by $e^{bx}$. A translation by $z$ of the service law, restricted to positive values, has weighted density norm at most $B_b e^{bz}$ by translation invariance. Integrating via the triangle inequality in $L^2(dx)$ and dropping the probability of no later selection bounds the weighted density norm of $\nu_{\mathcal A}$ on $(0,\infty)$ by
+\[
+ B_{\mathcal A}=B_b p\sum_{s\in\mathcal A,\ s\le0} e^{bs}L_s .
+\]
+This variable has uniformly bounded second moment. In the Poisson sum with intensity $\lambda/p$, the compensator part has $L^2$ norm at most $B_b\lambda\int_{-\infty}^0 e^{bs}\|L_s\|_2\,ds$. The compensated part has squared $L^2$ norm $B_b^2\lambda p\int_{-\infty}^0 e^{2bs}\E L_s^2\,ds$ by the Poisson isometry. Both bounds first hold on a finite interval. Integrability over the infinite past gives convergence in $L^2$, and monotonicity of the uncentered sums identifies their limit.
+
+At time zero couple two queues with initial workloads $W_*$ and $W_*+S_*$, where $W_*\sim\nu_{\mathcal A}$ and $S_*$ is a fresh service mark. Use the same ordinary future rate-$\lambda$ arrivals and marks in both queues, independently of all initial workloads. Denote their workloads at time $t$ by $Y_t$ and $X_t$, respectively, and their upper-minus-lower signed law by $\omega_{\mathcal A,t}$. On the event $E_t=\{X_t>Y_t\}$ the upper queue has never been empty and its value is $X_t=W_*+S_*+J_t-t$, where $J_t$ is the total ordinary service input through time $t$. The probability of $E_t$ is at most $L_{\mathcal A}a_S(b)e^{t\delta_S(b)}$ by the exponential bound for this affine value to be positive. On $E_t$, the upper positive sublaw has weighted density norm at most $B_b L_{\mathcal A} e^{t\delta_S(b)}$ by translation of $S_*$. For the lower queue that has remained positive from time zero, the affine value is $W_*+J_t-t$. Translating the positive-density part of $W_*$ gives the bound $B_{\mathcal A} e^{t\delta_S(b)}$ for its weighted density norm.
+
+If the lower queue has been empty and is positive at $t$, a future arrival at some $v\in(0,t]$ initiates its current busy period. On this event $Y_t=S_v+\sum_{v<u\le t}S_u-(t-v)$, with $S_u$ the ordinary service mark at epoch $u$. On $E_t$, $e^{bY_t}\le e^{b(W_*+S_*+J_t-t)}$. Fix all data except the mark $S_v$. The affine expression for $Y_t$ has slope one in that mark. After applying the exponential inequality, discard the event restrictions. The resulting weighted measure has density bounded by a translation of $e^{bz}f_S(z)$ multiplied by $e^{b(W_*+S_*+J_t-S_v-t)}$. Sum over candidate epochs $v$ and use the triangle inequality in $L^2(dx)$. Poisson insertion gives $\E[\sum_v e^{b(J_t-S_v)}]=\lambda t e^{\lambda t(a_S(b)-1)}$. Hence this last part has weighted density norm at most $C t L_{\mathcal A}e^{t\delta_S(b)}$.
+
+The common values outside $E_t$ cancel in $\omega_{\mathcal A,t}$. Its atom at zero is bounded in absolute value by the probability of $E_t$. Combining the bounds with \eqref{eq:workload-tail} and $2b>\theta_d$ gives
+\begin{equation}
+ \left\|\frac{d\omega_{\mathcal A,t}}{d\nu}\right\|_{L^2(\nu)}
+ \le C(1+t)e^{t\delta_S(b)}(L_{\mathcal A}+B_{\mathcal A}).
+ \label{eq:smoothing}
+\end{equation}
+In particular the square on the left has uniformly bounded integral in expectation over $t\ge0$.
+
+\subsection{Conditional divergence and routing}
+Here $P_t$ denotes the marginal workload semigroup and $\Delta g(x)=\E[g(x+S)-g(x)]$. For bounded Lipschitz $f$ and $\nu^{[2]}$ as above, set $F(t)=\int P_t f(x)P_t f(y)\,\nu^{[2]}(dx\,dy)$. Over a time increment $h>0$, the independent and shared pair semigroups differ on the product test $P_t f\otimes P_t f$ by $-h r\,\Delta_1\Delta_2(P_t f\otimes P_t f)+O(h^2)$, taking independent minus shared. Indeed, with two or more arrivals the contribution is $O(h^2)$. With at most one arrival one uses the deterministic aging between arrivals and may omit its effect on the jump increments with error $O(h)$ per jump. This follows from the Lipschitz constant of $P_t f$ being at most that of $f$ under the common input coupling. The deterministic aging without jumps is common to both models. The remaining jump term is the generator difference with the independent rate-$\lambda$ marginals subtracted. The error is uniform in $t$ for fixed $f$. By stationarity for the shared pair and the independent semigroup identity for the product test, this is the first-order increment of $F$. Since $P_t f$ is continuous in $t$ in sup norm, integration gives
+\[
+ F(0)-F(\infty)=r\int_0^\infty
+       \E\left[\left(\int\Delta P_t f\,d\nu_{\mathcal A}\right)^2\right]dt .
+\]
+Here conditional independence gives the squared filtering term. To identify the limit, couple each queue started at $x$ to a stationary queue. Failure to coalesce by $t$ requires the queue starting at the larger initial workload to remain busy, so its probability is at most $(e^{bx}+\int e^{by}\nu(dy))e^{t\delta_S(b)}$. Thus $P_t f(x)\to \int f\,d\nu$ pointwise, and bounded convergence gives $F(\infty)=(\int f\,d\nu)^2$. The left side of the identity is therefore $\Var(\int f\,d\nu_{\mathcal A})$.
+
+Take an orthonormal basis of $L^2(\nu)$ consisting of bounded Lipschitz functions, which exists by orthogonalizing a countable dense sequence of such functions. The weighted density norm bound $B_{\mathcal A}$ and \eqref{eq:workload-tail} give $\nu_{\mathcal A}$ an $L^2(\nu)$ density almost surely, including its possible atom at zero. The linear functional $\int\Delta P_t f\,d\nu_{\mathcal A}$ equals $\int f\,d\omega_{\mathcal A,t}$. Parseval's identity and Tonelli's theorem, followed by \eqref{eq:smoothing}, give
+\[
+ \E[\chi^2(\nu_{\mathcal A},\nu)]\le Cr,
+ \qquad
+ \chi^2(\nu_{\mathcal A},\nu)=
+ \int\left(\frac{d\nu_{\mathcal A}}{d\nu}-1\right)^2d\nu .
+\]
+As for phase counts, conditional independence, entropy convexity and Pinsker's inequality give total variation at most $C\sqrt{kp}$ for the $k$ Bernoulli-routed workloads from $\nu^{\otimes k}$.
+
+If $q_+=\Prob(S>0)<1$, in the Bernoulli model condition on the same job epochs and retain only positive services. This is the model with Bernoulli probability $pq_+$, one-queue rate $\lambda q_+$ and service law $\Law(S\mid S>0)$, since the independent choices of routing and service marks factor independently across queues and epochs. The exponential drift $\delta_S$ is unchanged, and the weighted service density norm is multiplied by $1/q_+<\infty$. Thus the conditional chi-squared and product total variation bounds also apply with $pq_+$ in place of $p$.
+
+Starting a workload empty at time $-T$ and coupling with a stationary one gives a discrepancy probability at most $(\int e^{bx}\nu(dx)) e^{T\delta_S(b)}$ in either original routing model, including with zero services. The finite-window routing comparison using $p=k/n$ for $T$ a sufficiently large constant times $\log(n+1)$ therefore transfers convergence for $k=o(\sqrt n)$ to fixed-size routing.
+
+For bounded support, $\delta_S$ has a unique positive root $\theta$ by strict convexity, negative derivative at zero and exponential growth. Any $\theta/2<b<\theta$ satisfies \eqref{eq:density-assumptions} when $f_S$ is square-integrable. For a finite mixture of exponential laws, the moment generating function diverges as its argument increases to the smallest rate in the mixture. The root $\theta$ is strictly below that rate, and the density is square-integrable with exponential weight at any $b$ in $(\theta/2,\theta)$. For a finite common-rate Erlang mixture the moment generating function diverges at the common rate, and the density is a polynomial times a decaying exponential. The same choice of $b$ applies. This proves sufficiency in all the stated cases of Theorem~\ref{thm:phase}.
+
+Necessity of $k=o(\sqrt n)$ in Theorem~\ref{thm:phase} is the lower bound $c_0\min\{1,k^4/n^2\}$ of Theorem~\ref{thm:general}, proved in Section~\ref{sec:sqrt}.
+
+\section{The full distance at the square-root scale}\label{sec:sqrt-limit}
+Assume \eqref{eq:density-assumptions}. Write $\mathscr H=L_0^2(\nu)$ and denote its norm and inner product by $\|\cdot\|_2$ and $\langle\cdot,\cdot\rangle$. Let $\mathcal C$ be the covariance operator defined by the quadratic form in Theorem~\ref{thm:square-root-limit}, and let $K_S$ be the service insertion kernel, so that $K_S f(x)=\E[f(x+S)]$.
+
+\subsection{Fluctuations of the conditional density}
+In the Bernoulli comparison let $H_p=d\nu_{\mathcal A}/d\nu-1$ and let $\psi_{\mathcal A,t}$ be the density of $(\nu_{\mathcal A}K_S-\nu_{\mathcal A})P_t$ relative to $\nu$. These densities have mean zero in $\nu$. In the case of zero services the conditional law $\nu_{\mathcal A}$ is unchanged by the thinning argument. The marginal semigroup $P_t$ is also unchanged, and $\psi_{\mathcal A,t}$ is $q_+$ times the corresponding density for an insertion drawn from the conditional positive service law. Thus \eqref{eq:smoothing} gives in all cases
+\begin{equation}
+ \E\|\psi_{\mathcal A,t}\|_2^2\le C(1+t)^2 e^{2t\delta_S(b)}.
+ \label{eq:fluctuation-domination}
+\end{equation}
+Its mean is $\psi_t$. These identities can first be tested against a countable orthonormal basis of bounded Lipschitz functions in $\mathscr H$. The norm bound ensures the resulting Hilbert-space expectations and time integrals exist. The scalar evaluations on that basis are measurable by the Markov kernels, so the Hilbert-space functions are measurable as well.
+
+Choose $\theta_d/2<b'<b$, where $\theta_d$ is the root for the capped service law used in \eqref{eq:workload-tail}. For $\zeta=\nu_{\mathcal A}-\nu$, the positive-service contribution to $\zeta K_S$ is the convolution of $\zeta$ with the positive service density. By Minkowski's inequality its positive-half-line density has $e^{b'\,\cdot}$-weighted Lebesgue $L^2$ norm at most
+\[
+ \|e^{b'\,\cdot}f_S\|_{L^2(dx)}\int e^{b'x}\,|\zeta|(dx).
+\]
+It has no atom at zero. Its squared norm as a density relative to $\nu$ is at most a constant times the squared weighted norm since $2b'>\theta_d$. The integral over $[0,M]$ is bounded by $e^{b'M}\|H_p\|_2$, and the integral over $(M,\infty)$ by $e^{-(b-b')M}(L_{\mathcal A}+\int e^{bx}\nu(dx))$. The second moments of the latter parenthesis are uniformly bounded, and $\E\|H_p\|_2^2=O(p)$ by the conditional divergence bound. Minkowski's inequality in expectation and the limits $p\downarrow0$ then $M\to\infty$ show that this convolution tends to zero in mean square as an $L^2(\nu)$ density. The zero-service term in $\zeta K_S$ is $\Prob(S=0)\zeta$, whose squared density norm is already $O(p)$ in expectation. Subtracting $\zeta$ and applying the adjoint of $P_t$, a contraction on $L^2(\nu)$ by stationarity and Jensen's inequality, gives
+\[
+ \E\|\psi_{\mathcal A,t}-\psi_t\|_2^2\longrightarrow0
+ \quad(t\ge0).
+\]
+The bound \eqref{eq:fluctuation-domination} therefore gives convergence to zero of the integral of these mean squared differences over all $t$.
+
+Write $N_p(dt)$ for the Poisson counting measure of the job ages, of intensity $(\lambda/p)\,dt$, and define the centered Hilbert-space Poisson integral
+\[
+ J_p=p\int_0^\infty \psi_t\big(N_p(dt)-(\lambda/p)\,dt\big).
+\]
+The integral exists in squared mean by the Poisson isometry and \eqref{eq:fluctuation-domination}. In particular $\E\|J_p\|_2^2=p\lambda\int\|\psi_t\|_2^2\,dt$. The semigroup variance identity of the conditional-divergence proof gives
+\[
+ \E\|H_p\|_2^2=\lambda p\int_0^\infty \E\|\psi_{\mathcal A,t}\|_2^2\,dt
+\]
+by summing over a bounded Lipschitz orthonormal basis. For each such basis function $f$, adding a job epoch of age $t$ changes the mean of $\langle H_p,f\rangle$ by $p\langle\psi_t,f\rangle$. The Poisson insertion identity, applied to $\langle J_p,f\rangle$, yields
+\[
+ \E[\langle H_p,f\rangle\langle J_p,f\rangle]
+    =p\lambda\int_0^\infty \langle\psi_t,f\rangle^2\,dt .
+\]
+One may first restrict the Poisson integral to bounded ages and then use its squared-mean convergence. The sum of the expected absolute cross products is finite by Cauchy--Schwarz and the second moments of $H_p,J_p$. Hence
+\begin{equation}
+ \frac1p\E\|H_p-J_p\|_2^2
+    =\lambda\int_0^\infty \E\|\psi_{\mathcal A,t}-\psi_t\|_2^2\,dt
+    \longrightarrow0 .
+ \label{eq:hilbert-linearization}
+\end{equation}
+
+By \eqref{eq:fluctuation-domination} and Parseval's identity, $\mathcal C$ has finite trace $\lambda\int\|\psi_t\|_2^2\,dt$, and its kernel and positive eigenspaces admit an orthonormal eigenbasis. Write $c_\ell\ge0$ for its eigenvalues in that basis, counted with multiplicity. Let $Z$ be a centered $\mathscr H$-valued Gaussian with covariance $\mathcal C$, constructed by using independent centered normal coordinates of variances $c_\ell$. The coordinate series converges in squared mean and almost surely, since the sum of expected squares is finite. If $\Pi$ is any finite-rank orthogonal projection on $\mathscr H$, the projected Poisson integral $\Pi J_p/\sqrt p$ converges to $\Pi Z$ in distribution. Indeed, each linear functional has the same characteristic exponent as the scalar integral for $I_p$ with $a_g$ replaced by $\langle\psi_t,f\rangle$. The squared integrability of that function justifies the characteristic exponent limit. Thus $Z_p:=H_p/\sqrt p$ satisfies
+\begin{equation}
+ \Pi Z_p\ \Longrightarrow\ \Pi Z,\qquad
+ \lim_{p\downarrow0}\E\|Z_p-\Pi Z_p\|_2^2
+     =\E\|Z-\Pi Z\|_2^2 .
+ \label{eq:projection-fluctuations}
+\end{equation}
+The second identity follows from \eqref{eq:hilbert-linearization}, the isometry for the complementary projection of the Poisson integral, and Cauchy--Schwarz.
+
+\subsection{Comparison on finite partitions}
+Let $m=m(n)$, $p=k/n\to0$ and $mp\to\beta\in(0,\infty)$, so that $m\to\infty$. Let $Q_{p,m}$ be the Bernoulli-routed workload law, a mixture of products of the density $1+\sqrt p\,Z_p$ relative to $\nu$. Choose nested finite Borel partitions $\mathscr P_j$ of $[0,\infty)$ with positive cell masses that generate its Borel sets, using $\{0\}$, dyadic subintervals of $(0,j]$ and the tail $(j,\infty)$. Let $\Pi_j$ be the orthogonal projection in $\mathscr H$ onto functions constant on each cell. These projections increase to the identity in squared norm. Put $Q_{p,m}^{(j)}$ for the mixture using the density $1+\sqrt p\,\Pi_j Z_p$. This is a probability density because it is obtained by averaging the original density on each cell.
+
+For fixed $j$, with probability tending to one the averaged density is at least $1/2$ on every cell, since a cell value of $\Pi_j Z_p$ is bounded by $\|Z_p\|_2$ divided by the square root of that cell's $\nu$-mass, and $\sup_{p\ \mathrm{small}}\E\|Z_p\|_2^2<\infty$. On that event the squared Hellinger distance of the two one-queue laws, in the convention $\int(\sqrt{d_1}-\sqrt{d_2})^2\,d\nu$ for densities $d_1,d_2$, is bounded by $2p\|Z_p-\Pi_j Z_p\|_2^2$. The squared Hellinger distance of products is at most $m$ times this distance and total variation is at most the Hellinger distance. Averaging, using Cauchy--Schwarz and bounding the exceptional contribution by its probability, gives
+\begin{equation}
+ \limsup_{n\to\infty}\TV(Q_{p,m},Q_{p,m}^{(j)})
+ \le \big(2\beta\E\|Z-\Pi_jZ\|_2^2\big)^{1/2}.
+ \label{eq:partition-error}
+\end{equation}
+The right side tends to zero with $j$. The convergence of each projected perturbation also follows from \eqref{eq:projection-fluctuations}.
+
+For fixed $j$, take $m$ independent observations with law $\nu$, and let $X_m$ be the vector in the range of $\Pi_j$ whose inner product with $z$ equals the sum of the $m$ values of $z$ on their observed cells, divided by $\sqrt m$. This is a centered empirical score with identity covariance on that range. Its null distribution converges by the multivariate central limit theorem to the standard Gaussian on the range. For a deterministic cell-constant perturbation $z$ of mean zero let $L_{p,m}(z)$ be the product likelihood using $1+\sqrt p\,z$ whenever it is a probability density. For every bounded ball of $z$ it is a probability density bounded away from zero for all sufficiently small $p$. Taylor expansion under the null, uniformly on that ball, gives
+\[
+ \log L_{p,m}(z)
+   =\sqrt{mp}\,\langle X_m,z\rangle-\frac{mp}{2}\|z\|_2^2+o_{\Prob}(1).
+\]
+Indeed, the centered first-order term is exactly the displayed score. The empirical cell frequencies converge to their $\nu$-masses, which gives the second-order term uniformly on the ball, and the sum of cubic terms is $O(mp^{3/2})$ since all cell masses are fixed and positive.
+
+The likelihood of $Q_{p,m}^{(j)}$ under the product is the average of $L_{p,m}(z)$ over the law of $\Pi_j Z_p$. Truncate this averaging to a ball of radius at which $\|\Pi_j Z\|_2$ has no atom. The discarded likelihood has null expectation equal to its omitted mixing probability, since each untruncated component is a probability law. On the ball, the uniform Taylor remainder and tightness of $X_m$ let one replace the likelihood by the exponential of its two displayed terms, with error tending to zero in probability. Convergence in distribution $\Pi_j Z_p\Rightarrow\Pi_j Z$ gives convergence of these truncated integrals uniformly over bounded $X_m$: the integrands are uniformly bounded and equicontinuous in the score argument on each compact set, so a finite net in that argument reduces this to convergence in distribution. Thus the truncated mixture likelihood converges in distribution to the corresponding Gaussian mixture of likelihoods $\exp(\sqrt\beta\,\langle X,z\rangle-\beta\|z\|_2^2/2)$, with $X$ standard Gaussian on the range of $\Pi_j$ and mixing variable $z=\Pi_j Z$. Total variation equals one minus the null expectation of the likelihood truncated above at one. This bounded continuous truncation permits passage to the limit in distribution, and the omitted mixing probabilities vanish as the radius grows. The resulting distance is the total variation between the laws of $X+\sqrt\beta\,\Pi_j Z$ and $X$, with independent $X,Z$.
+
+\subsection{Passage to Gaussian sequences}
+In an eigenbasis of $\mathcal C$, let $\mathsf G_0$ be the law of a sequence of independent standard normal variables and $\mathsf G_\beta$ the law after adding the independent coordinate vector of $\sqrt\beta Z$. For a general orthogonal projection $\Pi_j$, the same full sequence after adding $\sqrt\beta\,\Pi_j Z$ has distance from $\mathsf G_0$ equal to the distance of its projection onto the range of $\Pi_j$. To see this, express the Gaussian noise in an orthonormal basis of that range and its orthogonal complement. Coordinates in the new basis are series of the original independent normal coordinates with square-summable coefficients. They converge in squared mean and almost surely, and inversely the original coordinates are recovered by series in the new basis, by orthonormality and completeness. The added $\mathscr H$-valued displacement transforms by the same series. The resulting standard normal coordinates are independent, and the coordinate law on the complement stays independent and unchanged. This proves the asserted equality.
+
+For fixed $Z$, the distances between the standard Gaussian sequence with displacements $\sqrt\beta Z$ and $\sqrt\beta\,\Pi_j Z$ are at most $\sqrt\beta\|Z-\Pi_j Z\|_2/2$. Indeed this follows from Pinsker's inequality with divergence equal to half the squared displacement difference on each finite coordinate projection. For infinite sequences total variation is the limit over finite coordinate projections, by conditional expectation of the densities relative to the sum of the two measures. Averaging the displacement bound gives convergence of the finite-range distances to $\TV(\mathsf G_\beta,\mathsf G_0)$. Equation~\eqref{eq:partition-error} and the finite-partition calculation then give this same limit for the full Bernoulli workload law. The finite-window routing and initialization comparison of Theorem~\ref{thm:supercritical}, with $m\le k$, transfers the limit to the fixed-size routing law.
+
+The covariance is nonzero, since its quadratic form on $g-\bar g$ is $V_g>0$. Thus the Gaussian distance is positive for $\beta>0$. It is also strictly less than one. In the eigenbasis the likelihood relative to $\mathsf G_0$ is
+\[
+ \prod_{\ell\ge1}(1+\beta c_\ell)^{-1/2}
+     \exp\!\left(\sum_{\ell\ge1}
+         \frac{\beta c_\ell X_\ell^2}{2(1+\beta c_\ell)}\right),
+\]
+where $X_\ell$ are independent standard normals under $\mathsf G_0$. The product of prefactors is strictly positive and the exponent sum is finite almost surely because $\sum_\ell c_\ell<\infty$. Monotone convergence applied to the exponential of the partial sums, and the one-dimensional normal integral in every factor, give mean one. For the same reason the likelihood on every finite coordinate projection is its corresponding finite product, which identifies the full likelihood. Its positivity implies positive overlap of the two laws. This proves Theorem~\ref{thm:square-root-limit}.
+
+
 \section*{Open problems}
 \begin{enumerate}
 \item For a fixed service law whose pair differences are absolutely continuous, find the exact growth of $k$ for
 which $d_{n,k,k}\to0$; by Theorems~\ref{thm:general} and~\ref{thm:sqrt} it lies between $n^{1/3}$ and $n^{1/2}$. The lower bound of Section~\ref{sec:lower} needs a Lebesgue-null set of differences charged by a shared job;
-for such laws a shared job only perturbs a density, and that argument does not apply. The answer depends on more than the pair differences: by Theorem~\ref{thm:higher-differences}, a singular component of the order-$r$ differences forces $d_{n,k,k}\not\to0$ whenever $k^{2r-1}/n^{r-1}$ stays bounded away from zero, so for $r=3$ such a law loses independence at $k$ of order $n^{2/5}$.
-\item When $k/\sqrt n\to c\in(0,\infty)$, does $d_{n,k,k}$ converge, and to what? Theorem~\ref{thm:supercritical}
-identifies the Gaussian fluctuation of one test function at this scale, and Theorem~\ref{thm:sqrt} bounds the distance
-below, but a limit of the full distance needs control of all test functions at once.
+for such laws a shared job only perturbs a density, and that argument does not apply. The answer depends on more than the pair differences: by Theorem~\ref{thm:higher-differences}, a singular component of the order-$r$ differences forces $d_{n,k,k}\not\to0$ whenever $k^{2r-1}/n^{r-1}$ stays bounded away from zero, so for $r=3$ such a law loses independence at $k$ of order $n^{2/5}$. Under \eqref{eq:density-assumptions}, Theorem~\ref{thm:phase} gives the exact answer $\sqrt n$; the question remains for laws with absolutely continuous pair differences outside that class.
+\item Does the limit of Theorem~\ref{thm:square-root-limit} hold without \eqref{eq:density-assumptions}, for instance for a law with finite second moment and a square-integrable density but no exponential moment? The proof uses the exponential weight to bound the density of an inserted arrival in $L^2(\nu)$ uniformly in time, and Section~\ref{sec:fluct} only identifies the fluctuation of one test function at this scale.
 \item Can the second-moment assumption be dropped or weakened? Section~\ref{sec:upper} uses it only through $\E W<\infty$, which
 makes the mean clearing time $D$ finite; with $\E S^2=\infty$ the charge per multi-hit job is infinite in mean.
 \item Do the conclusions hold for heterogeneous servers or non-uniform routing, as in the setting of
@@ -558,9 +825,9 @@ The author holds equity in Heights Labs and in Convex Nexus Capital and has a ma
 These entities are included in the funding declaration above.
 
 \section*{Declaration of generative AI and AI-assisted technologies}
-On 10 December 2026 a Codex agent (OpenAI), working on a list of open problems, proposed Theorems~\ref{thm:general}--\ref{thm:stationary-singular-mass}
+On 10 December 2026 a Codex agent (OpenAI), working on a list of open problems, proposed Theorems~\ref{thm:general}--\ref{thm:square-root-limit}
 and wrote their proofs. In December 2026 Claude Opus~5.5
-(Anthropic), working in Claude Code, checked the proofs in Sections~\ref{sec:upper}--\ref{sec:stationary-mass} line by line, wrote Section~\ref{sec:bernoulli} from
+(Anthropic), working in Claude Code, checked the proofs in Sections~\ref{sec:upper}--\ref{sec:sqrt-limit} line by line, wrote Section~\ref{sec:bernoulli} from
 the Codex proofs, and prepared the manuscript. The
 proofs are written out in full and do not rely on computation. The results of Harchol-Balter~\cite{harchol},
 Wang et al.~\cite{wang} and Mohanty et al.~\cite{mohanty} recalled in Section~\ref{sec:intro} are theirs.
@@ -568,7 +835,7 @@ The author chose the line of problems and directed the work, and is responsible 
 paper, for any remaining error, and for decisions concerning its dissemination.
 
 \begin{thebibliography}{99}
-\bibitem{badila} E. S. Badila, O. J. Boxma, J. A. C. Resing, and E. M. M. Winands, Queues and risk models with
+\bibitem{badila} E. Schol, Vlasiou and Zwart~\cite{schol} work in the same range $k=o(n^{1/4})$ for the extreme values of the waiting time. S. Badila, O. J. Boxma, J. A. C. Resing, and E. M. M. Winands, Queues and risk models with
 simultaneous arrivals, \emph{Advances in Applied Probability} 46 (2014), 812--831. DOI 10.1239/aap/1409319561.
 \bibitem{harchol} M. Harchol-Balter, Open problems in queueing theory inspired by datacenter computing,
 \emph{Queueing Systems} 97 (2021), 3--37. DOI 10.1007/s11134-020-09684-6.
@@ -591,6 +858,7 @@ research}, 2026, \url{https://doi.org/10.5281/zenodo.24150837}; source at
 \bibitem{BrainFramework} Y.~Shmalo, \emph{Brain Framework}, public software repository, 2026,
 \url{https://github.com/yspennstate/brain-framework-public/tree/46b935d26d5a2893f7790b60466387dd8da47ef5}.
 \bibitem{shmerkin} P. Shmerkin, Salem sets with no arithmetic progressions, \emph{International Mathematics Research Notices} 2017 (7), 1929--1941. DOI 10.1093/imrn/rnw097.
+\bibitem{schol} D. Schol, M. Vlasiou, and B. Zwart, Extreme values for the waiting time in large fork-join queues, \emph{Queueing Systems} 109 (2025), article 9. DOI 10.1007/s11134-025-09937-2.
 \end{thebibliography}
 
 \appendix
@@ -633,6 +901,26 @@ $s^\perp_{n,k,m},\eta_{r,T},\sigma_{r,T},\sigma_{r,*}$ & Stationary singular mas
 $b,a(i),t_{a(i)},X_i,C_i$ in Section~\ref{sec:stationary-mass} & Maximum group size in the absolute continuity argument, designated starting job of queue $i$, its age, its mark there, and the sum of later marks in that queue.\\
 $A_{r,n},\Gamma_{r,n},J_{r,T}$ in Section~\ref{sec:stationary-mass} & Critical order-$r$ ratio, intensity of exact order-$r$ hits, and count of these hits of age at most $T$.\\
 $d_0,\xi,K,s,a_h,U$ in Section~\ref{sec:higher} & Support dimension, regular probability measure on the circle, its support lifted to $[0,1]$, Fourier decay exponent, squared Fourier coefficients, and a random lift of the circle measure.\\
+$K,d,a_j,a(b),\delta(b)$ in Section~\ref{sec:phases} & Random phase count, its maximum, stationary recurrence coefficients, phase-count exponential moment, and the corresponding drift.\\
+$Q,Q_i,\pi,\pi_j$ in Section~\ref{sec:phases} & Stationary phase count, coordinate phase count, one-queue phase-count law, and its mass at $j$.\\
+$\mathcal A,\allowbreak \pi_{\mathcal A},\allowbreak \pi^{[2]}$ in Section~\ref{sec:phases} & Job epoch history, conditional phase-count law, and two-queue phase-count law in the Bernoulli model.\\
+$P_t,\allowbreak \mathcal L_0,\allowbreak \mathcal L_r,\allowbreak r$ in Section~\ref{sec:phases} & One-queue transition semigroup, independent and shared-arrival pair generators, and shared rate.\\
+$\Delta,\allowbreak \Delta_i,\allowbreak \boldsymbol e_i$ in Section~\ref{sec:phases} & Averaged forward difference for a phase arrival, its version in coordinate $i$, and the $i$th unit vector.\\
+$\gamma,L^2(\pi),f_j,F_j$ in Section~\ref{sec:phases} & Phase-count contraction rate, square-integrable function space, normalized point indicator, and semigroup pairing for $f_j$.\\
+$b,b_0,b_*,V,M$ in Section~\ref{sec:weighted} & Exponential moment parameters, recurrence root, pair test function, and its truncation level.\\
+$f_S,\allowbreak f_\nu,\allowbreak \nu_0,\allowbreak a_S(b),\allowbreak \delta_S(b),\allowbreak \theta,\allowbreak \theta_d$ in Section~\ref{sec:weighted} & Positive service and workload densities, idle mass, service exponential moment, exponential workload drift, and its positive roots for the original law when it exists and the law capped at $d$.\\
+$g_S,g_S^{*j},q_+$ in Section~\ref{sec:weighted} & One-queue level-crossing kernel, its $j$-fold convolution, and probability of positive service.\\
+$\mathcal G_r,\allowbreak \nu^{[2]},\allowbreak \nu_{\mathcal A}$ in Section~\ref{sec:weighted} & Shared-arrival workload pair generator, Bernoulli-routed workload pair law, and conditional one-queue workload law.\\
+$\mathcal F_s,\allowbreak L_s,\allowbreak L_{\mathcal A},\allowbreak B_b,\allowbreak B_{\mathcal A}$ in Section~\ref{sec:weighted} & Job-epoch filtration, predictable and final conditional exponential moments, weighted service density bound, and weighted conditional workload density bound.\\
+$W_*,\allowbreak S_*,\allowbreak X_t,\allowbreak Y_t,\allowbreak E_t,\allowbreak J_t,\allowbreak S_v,\allowbreak \omega_{\mathcal A,\allowbreak t}$ in Section~\ref{sec:weighted} & Initial workload, fresh service requirement, upper and lower coupled workloads, discrepancy event, ordinary future service input, its mark at epoch $v$, and upper-minus-lower signed law.\\
+$\chi^2,D_{\mathrm{KL}}$ in Section~\ref{sec:phases} & Chi-squared divergence and relative entropy.\\
+$\mathscr H,\allowbreak L_0^2(\nu),\allowbreak \langle\cdot,\allowbreak \cdot\rangle,\allowbreak \|\cdot\|_2$ in Section~\ref{sec:sqrt-limit} & Real mean-zero $L^2(\nu)$ space, its inner product, and its norm.\\
+$\psi_t,\allowbreak \psi_{\mathcal A,\allowbreak t},\allowbreak K_S,\allowbreak \zeta$ in Section~\ref{sec:sqrt-limit} & Marginal and conditional insertion-response densities, service insertion kernel, and conditional workload law minus its marginal.\\
+$b',\mathcal C,c_\ell,Z$ in Section~\ref{sec:sqrt-limit} & Intermediate exponential weight, response covariance operator, its eigenvalues, and the centered Gaussian perturbation with that covariance.\\
+$H_p,N_p(dt),J_p,Z_p$ in Section~\ref{sec:sqrt-limit} & Centered conditional workload density, Poisson job-age measure, centered density approximation, and density perturbation divided by $\sqrt p$.\\
+$\Pi,\Pi_j,\mathscr P_j$ in Section~\ref{sec:sqrt-limit} & Finite-rank orthogonal projection, projection onto mean-zero functions constant on partition cells, and the corresponding finite partition.\\
+$Q_{p,\allowbreak m},\allowbreak Q_{p,\allowbreak m}^{(j)},\allowbreak X_m,\allowbreak L_{p,\allowbreak m}(z)$ in Section~\ref{sec:sqrt-limit} & Bernoulli-routed workload law, its cell-averaged law, centered empirical score on the cell space, and product likelihood for perturbation $z$.\\
+$\mathsf G_0,\allowbreak \mathsf G_\beta,\allowbreak X_\ell$ in Section~\ref{sec:sqrt-limit} & Standard and covariance-perturbed Gaussian sequence laws, and standard normal coordinates in the eigenbasis.\\
 $c,C,c_0$ & positive constants that may vary by occurrence\\
 \bottomrule
 \end{longtable}
