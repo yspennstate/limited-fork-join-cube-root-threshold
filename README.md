@@ -1,0 +1,9 @@
+# Asymptotic independence of stationary workloads in limited fork–join queues: the cube-root threshold
+
+Yitzchak Shmalo
+
+Einstein Institute of Mathematics and the Rachel and Selim Benin School of Computer Science and Engineering, The Hebrew University of Jerusalem, Jerusalem, Israel. Work done while in research partnership with Axia (BRAG Research Partnership).
+
+In a limited fork–join system, jobs arrive as a Poisson process, and each job chooses k of n unit-speed queues uniformly at random and brings an independent service requirement to each of them. Harchol-Balter asked how fast k may grow with n while the stationary workloads of the chosen queues remain asymptotically independent. Wang, Harchol-Balter, Jiang, Scheller-Wolf and Srikant proved independence in total variation for k = o(n^{1/4}). We show that, at fixed load below one and with a finite second service moment, the total variation distance between the joint stationary workload of k queues and the product of its marginals is at most Ck³/n, so independence holds for k = o(n^{1/3}). The exponent cannot be improved for the whole class: when the difference of two independent positive service requirements has a nonzero singular component, as for deterministic service, the distance is at least c·min{1, k³/n}.
+
+The paper is `main.pdf`; its LaTeX source is `main.tex`.
