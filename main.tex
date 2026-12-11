@@ -108,13 +108,28 @@ Let $\nu=\Law(W)$. Run two independent stationary queues and insert a shared job
  d_{n,k,m}\longrightarrow 1-\exp(-\lambda\alpha\sigma_*/2).
  \label{eq:critical-limit}
 \end{equation}
-The coefficient $\sigma_*$ is zero exactly when the law of $S-S'$ conditional on $S,S'>0$ is absolutely continuous. When the service law is a mixture of point masses and an absolutely continuous measure, the coefficient has the clearing-time formula \eqref{eq:atomic-critical-mass}. If $k^3/n\to\infty$, $k/n\to0$ and $\sigma_*>0$, then $d_{n,k,k}\to1$.
+The coefficient $\sigma_*$ is zero exactly when the law of $S-S'$ conditional on $S,S'>0$ is absolutely continuous. When the service law is a mixture of point masses and an absolutely continuous measure, the coefficient has the clearing-time formula \eqref{eq:atomic-critical-mass}. If $k^3/n\to\infty$ and $\sigma_*>0$, then $d_{n,k,k}\to1$.
 \end{theorem}
 
 For laws whose pair differences are absolutely continuous the cube root is still the right scale for the class as a whole.
 
 \begin{theorem}\label{thm:critical}
-Consider service laws for which the law of $S-S'$ conditional on $S,S'>0$ is absolutely continuous. The convergence $d_{n,k,k}\to0$ holds for every fixed law in this class if and only if $k=O(n^{1/3})$. For every sequence with $k^3/n\to\infty$ and every prescribed load $\rho\in(0,1)$, there is a fixed compactly supported absolutely continuous service law for which $\liminf d_{n,k,k}>0$, and $d_{n,k,k}\to1$ along the indices with $k\le n^{3/4}$.
+Consider service laws for which the law of $S-S'$ conditional on $S,S'>0$ is absolutely continuous. The convergence $d_{n,k,k}\to0$ holds for every fixed law in this class if and only if $k=O(n^{1/3})$. For every sequence with $k^3/n\to\infty$ and every prescribed load $\rho\in(0,1)$, there is a fixed compactly supported absolutely continuous service law for which $d_{n,k,k}\to1$.
+\end{theorem}
+
+Above the square root the workloads carry a visible common fluctuation.
+
+\begin{theorem}\label{thm:supercritical}
+If $k/\sqrt n\to\infty$, then $d_{n,k,k}\to1$ for every service law in the model. More precisely, write $g(w)=1-e^{-w}$, $v=\Var(g(W))$, and
+\[
+ V_g=\lambda\int_0^\infty a_g(t)^2\,dt,
+ \qquad a_g(t)=\E[g(U_t^+)-g(U_t)],
+\]
+where $W$ and $S$ are independent and $U_t^+$ and $U_t$ start from $W+S$ and $W$, respectively, with the same independent ordinary input. Then $v,V_g>0$ and $V_g<\infty$. If $k/n\to0$, $1\le m\le k$, and $mk/n\to\beta\in(0,\infty)$, then in the model
+\[
+ \frac{1}{\sqrt m}\sum_{j=1}^m(g(W_j)-\E g(W))\ \Longrightarrow\ \mathcal N(0,v+\beta V_g),
+\]
+whereas the product law gives the limit $\mathcal N(0,v)$.
 \end{theorem}
 
 The hypothesis of the lower bound in Theorem~\ref{thm:general} holds for every law with a positive atom, deterministic service included, and also
@@ -186,7 +201,7 @@ A positive atom at $s$ is the case $B=\{0\}$ with $q\ge\Prob(S=s)^2$ for $a<s$. 
 
 \section{Proof of Theorem~\ref{thm:sqrt}}\label{sec:sqrt}
 We test the observed workloads against a characteristic function of a centred sum and compare its generator under
-the true law and under the product law. For $2\le k\le n$ set
+the true law and under the product law. Write $p=k/n$. For $2\le k\le n$ set
 \[
  m=\min\{k,\max(2,\lfloor n/k\rfloor)\}.
 \]
@@ -306,12 +321,12 @@ By independent Poisson thinning, the absolutely continuous marks are absent acro
 
 For an absolutely continuous positive service difference, applying \eqref{eq:critical-limit} along every subsequence on which $k^3/n$ converges proves convergence throughout $k=O(n^{1/3})$.
 
-If $k=o(n)$ and $k^3/n\to\infty$, take $m=\lfloor\sqrt{\alpha n/k}\rfloor$ for fixed $\alpha>0$. Then $m\to\infty$, $m\le k$ for all sufficiently large $n$, and $m^2 k/n\to\alpha$. Total variation cannot increase under the projection from $k$ to $m$ coordinates. Thus $\liminf d_{n,k,k}\ge1-\exp(-\lambda\alpha\sigma_*/2)$ by \eqref{eq:critical-limit}. Sending $\alpha$ to infinity gives the limit one when $\sigma_*>0$.
+If $k=o(n)$ and $k^3/n\to\infty$, take $m=\lfloor\sqrt{\alpha n/k}\rfloor$ for fixed $\alpha>0$. Then $m\to\infty$, $m\le k$ for all sufficiently large $n$, and $m^2 k/n\to\alpha$. Total variation cannot increase under the projection from $k$ to $m$ coordinates. Thus $\liminf d_{n,k,k}\ge1-\exp(-\lambda\alpha\sigma_*/2)$ by \eqref{eq:critical-limit}. Sending $\alpha$ to infinity gives the limit one for $\sigma_*>0$ along subsequences with $k/n\to0$. On a subsequence with a positive limiting $k/n$, the limit follows from Theorem~\ref{thm:supercritical}, since then $k/\sqrt n\to\infty$. These cases cover every subsequence by compactness of $[0,1]$.
 
 \subsection{Counterexamples above the cube-root scale}
-Suppose $k^3/n\to\infty$. On indices with $k>n^{3/4}$, Theorem~\ref{thm:sqrt} gives $d_{n,k,k}\ge c_0$ for any fixed service law in the model. On the remaining indices $\mathcal N=\{n:k\le n^{3/4}\}$, equation~\eqref{eq:R} gives $R\to\infty$ and $p=k/n\to0$. If $\mathcal N$ is infinite, take a strictly increasing sequence of integers $n_j$ such that $R\ge16^j$ for all $n\in\mathcal N$ with $n\ge n_j$. Put $\delta_j=n_{j+1}^{-3}$ and take $Z$ uniform on $(\delta_{j+1},\delta_j)$ with probability $2^{-j}$, for $j\ge1$. Choose $n_1$ sufficiently large that $\delta_1<\rho/\lambda$, and take $S=s+Z$ with $s=\rho/\lambda-\E Z>0$. This fixed service law has a density, is supported in $[s,s+\delta_1]$, and has load $\rho$. If $\mathcal N$ is finite, any compactly supported stable density of the prescribed load suffices.
+Suppose $k^3/n\to\infty$. On indices with $k>n^{3/4}$, Theorem~\ref{thm:supercritical} gives $d_{n,k,k}\to1$ for any fixed service law in the model. On the remaining indices $\mathcal M=\{n:k\le n^{3/4}\}$, equation~\eqref{eq:R} gives $R\to\infty$ and $p=k/n\to0$. If $\mathcal M$ is infinite, take a strictly increasing sequence of integers $n_j$ such that $R\ge16^j$ for all $n\in\mathcal M$ with $n\ge n_j$. Put $\delta_j=n_{j+1}^{-3}$ and take $Z$ uniform on $(\delta_{j+1},\delta_j)$ with probability $2^{-j}$, for $j\ge1$. Choose $n_1$ sufficiently large that $\delta_1<\rho/\lambda$, and take $S=s+Z$ with $s=\rho/\lambda-\E Z>0$. This fixed service law has a density, is supported in $[s,s+\delta_1]$, and has load $\rho$. If $\mathcal M$ is finite, any compactly supported stable density of the prescribed load suffices.
 
-Fix $a\in(0,s)$ and $L>0$ with $w_L=\Prob(W\le L)>0$. For each multi-hit job in $(-a,0]$, choose one pair uniformly from its observed recipients, independently of its service marks. Mark the job if the two offsets $Z$ on its chosen pair are at most $n^{-3}$. The probability of this test is $q_n=\Prob(Z\le n^{-3})^2$, independent of the routing and pair selection. The count of marked jobs is Poisson with mean $\mu_n=aRq_n$, and for $n\in\mathcal N\cap[n_j,n_{j+1})$ it is at least $a\,16^j 4^{-j}$, since $n^{-3}\ge\delta_j$ and $\Prob(Z\le\delta_j)\ge2^{-j}$. In particular $\mu_n\to\infty$ on $\mathcal N$.
+Fix $a\in(0,s)$ and $L>0$ with $w_L=\Prob(W\le L)>0$. For each multi-hit job in $(-a,0]$, choose one pair uniformly from its observed recipients, independently of its service marks. Mark the job if the two offsets $Z$ on its chosen pair are at most $n^{-3}$. The probability of this test is $q_n=\Prob(Z\le n^{-3})^2$, independent of the routing and pair selection. The count of marked jobs is Poisson with mean $\mu_n=aRq_n$, and for $n\in\mathcal M\cap[n_j,n_{j+1})$ it is at least $a\,16^j 4^{-j}$, since $n^{-3}\ge\delta_j$ and $\Prob(Z\le\delta_j)\ge2^{-j}$. In particular $\mu_n\to\infty$ on $\mathcal M$.
 
 Let $Y_n$ count the marked jobs for which both chosen workloads are at most $L$ at time $-a-L$ and neither chosen queue receives another arrival in $(-a-L,0]$. For $\ell=2,4$, let $u_{\ell,n}$ be the arrival rate to the union of $\ell$ specified queues, and put
 \[
@@ -319,7 +334,103 @@ Let $Y_n$ count the marked jobs for which both chosen workloads are at most $L$ 
 \]
 The first moment by Poisson insertion is $\E Y_n=\mu_n b_{2,n}$. The input left after adjoining the marked job is ordinary Poisson input, independent over the two time intervals determining the initial workload and the arrival-free event. For the second factorial moment, adjoin two marked jobs at distinct times. If their chosen pairs intersect, the shared queue receives two arrivals and the two jobs cannot both be counted. If the pairs are disjoint, both certificates require all four initial workloads to be at most $L$ and no arrival from the rest of the process to their union in $(-a-L,0]$. These two requirements have joint probability $b_{4,n}$, by independence of the initial workloads from those future increments. Hence $\E[(Y_n)_2]\le\mu_n^2 b_{4,n}$.
 
-The projection bound \eqref{eq:general} gives $\Prob(W_1\le L,\ldots,W_\ell\le L)=w_L^\ell+O(p)$ for each fixed $\ell$. Also $0\le\ell\lambda-u_{\ell,n}\le\binom{\ell}{2}r_2$, by inclusion--exclusion through pairs. Thus $b_{\ell,n}=(w_L e^{-\lambda(a+L)})^\ell+O(p)$, and $b_{2,n}$ stays bounded away from zero on $\mathcal N$. Dividing the variance bound $\Var(Y_n)\le\mu_n b_{2,n}+\mu_n^2(b_{4,n}-b_{2,n}^2)$ by $(\E Y_n)^2$ gives $\Prob(Y_n=0)\le C(\mu_n^{-1}+p)\to0$. A counted job leaves a pair of strictly positive workloads with absolute difference at most $n^{-3}$. Under the product law the probability of any such pair is at most $2\lambda n^{-3}\binom{k}{2}=o(1)$ by the positive workload density bound. The distance therefore tends to one on $\mathcal N$. Together with the bound $d_{n,k,k}\ge c_0$ on the other indices, this proves the remaining claim in Theorem~\ref{thm:critical}.
+The projection bound \eqref{eq:general} gives $\Prob(W_1\le L,\ldots,W_\ell\le L)=w_L^\ell+O(p)$ for each fixed $\ell$. Also $0\le\ell\lambda-u_{\ell,n}\le\binom{\ell}{2}r_2$, by inclusion--exclusion through pairs. Thus $b_{\ell,n}=(w_L e^{-\lambda(a+L)})^\ell+O(p)$, and $b_{2,n}$ stays bounded away from zero on $\mathcal M$. Dividing the variance bound $\Var(Y_n)\le\mu_n b_{2,n}+\mu_n^2(b_{4,n}-b_{2,n}^2)$ by $(\E Y_n)^2$ gives $\Prob(Y_n=0)\le C(\mu_n^{-1}+p)\to0$. A counted job leaves a pair of strictly positive workloads with absolute difference at most $n^{-3}$. Under the product law the probability of any such pair is at most $2\lambda n^{-3}\binom{k}{2}=o(1)$ by the positive workload density bound. The distance therefore tends to one on $\mathcal M$. Together with the other indices, this proves the remaining claim in Theorem~\ref{thm:critical}.
+
+
+\section{Bernoulli routing}\label{sec:bernoulli}
+The proof of Theorem~\ref{thm:supercritical} compares the model with one in which routing is done by independent coins.
+Recall $p=k/n$. In the Bernoulli model each job, arriving at rate $\lambda/p$, selects each queue independently with
+probability $p$ and brings independent service requirements to the selected queues. Each queue then receives a Poisson
+input of rate $\lambda$, so its stationary workload law is again $\nu$. Let $\mathcal A$ be the set of job epochs up to time
+$0$. Given $\mathcal A$, the routing indicators and the service marks are independent over queues, so the stationary
+workloads are conditionally independent with a common conditional law, which we denote $\nu_{\mathcal A}$.
+
+\begin{lemma}\label{lem:routing}
+Let $2\le m\le k<n$ and $T>0$. On a window of length $T$, the relative entropy of the input to $m$ specified queues under
+fixed-size routing from the same input under Bernoulli routing is at most
+\[
+ \frac{T\lambda}{p}\cdot\frac{m(m-1)}{2(n-1)(n-m+1)} .
+\]
+\end{lemma}
+
+\begin{proof}
+Both models have job rate $\lambda/p$, and the service marks have the same conditional laws given the routing. It
+therefore suffices to bound the divergence of the projected routing mark of one job and to multiply by the mean number
+$T\lambda/p$ of jobs. Reveal the indicators of the $m$ specified queues one at a time. After $j$ of them, with sum $Z_j$,
+the next success probability under fixed-size routing is $q_j=(k-Z_j)/(n-j)$, so $q_j-p=(jp-Z_j)/(n-j)$. The divergence
+of a Bernoulli law with parameter $q$ from one with parameter $p$ is at most $(q-p)^2/[p(1-p)]$, by $\log u\le u-1$. Under
+fixed-size routing $\E Z_j=jp$ and $\Var(Z_j)=jp(1-p)(n-j)/(n-1)$, from the covariance $-p(1-p)/(n-1)$ of two distinct
+indicators. The chain rule for relative entropy bounds the divergence of the projected mark by
+\[
+ \sum_{j=0}^{m-1}\frac{\Var(Z_j)}{p(1-p)(n-j)^2}=\sum_{j=0}^{m-1}\frac{j}{(n-1)(n-j)}
+ \le \frac{m(m-1)}{2(n-1)(n-m+1)} .
+\]
+\end{proof}
+
+Two queues in the Bernoulli model share arrivals at rate $r=\lambda p$. Let $\nu^{[2]}$ be the joint stationary law of
+two workloads. Deleting the shared arrivals and restoring the marginal rates by independent streams, the two comparisons
+in the proof of \eqref{eq:general} give $\TV(\nu^{[2]},\nu^{\otimes2})\le4\lambda pD$. Let $P_t$ be the one-queue
+transition semigroup and $\Delta f(x)=\E[f(x+S)-f(x)]$.
+
+\begin{lemma}\label{lem:variance}
+For every bounded Lipschitz $f$,
+\[
+ \Var\Big(\int f\,d\nu_{\mathcal A}\Big)=r\int_0^\infty
+       \E\left[\left(\int\Delta P_t f\,d\nu_{\mathcal A}\right)^2\right]dt .
+\]
+\end{lemma}
+
+\begin{proof}
+Set $F(t)=\int P_t f(x)P_t f(y)\,\nu^{[2]}(dx\,dy)$. Over a time increment $h>0$, the independent and shared pair
+semigroups differ on the product test $P_t f\otimes P_t f$ by $-h r\,\Delta_1\Delta_2(P_t f\otimes P_t f)+O(h^2)$, taking
+independent minus shared. Indeed, a shared arrival acts on a product test $u\otimes u$ through
+$\Delta_1+\Delta_2+\Delta_1\Delta_2$, while the independent model replaces the shared rate $r$ by separate arrivals of
+rate $r$ at each queue, so the generators differ by $-r\Delta_1\Delta_2$. Two or more arrivals in time $h$ contribute
+$O(h^2)$. With at most one arrival, the deterministic aging between arrivals changes the jump increments by $O(h)$, since
+the Lipschitz constant of $P_t f$ is at most that of $f$ under the common input coupling. The error is uniform in $t$ for
+fixed $f$. By stationarity of $\nu^{[2]}$ for the shared pair, $F'(t)=-r\int\Delta P_tf(x)\Delta P_tf(y)\,\nu^{[2]}(dx\,dy)$,
+and conditional independence given $\mathcal A$ turns the integrand into the square in the statement. Since $P_tf$ is
+continuous in $t$ in the supremum norm, integration gives $F(0)-F(\infty)$ on the left. Conditional independence gives
+$F(0)=\E[(\int f\,d\nu_{\mathcal A})^2]$. For the limit, couple a queue started at $x$ to a stationary queue with the same
+input. They coincide once the queue started from the larger value empties, which happens in finite time almost surely by
+stability. Thus $P_t f(x)\to\int f\,d\nu$ pointwise, bounded convergence gives $F(\infty)=(\int f\,d\nu)^2$, and
+$\E\int f\,d\nu_{\mathcal A}=\int f\,d\nu$ completes the proof.
+\end{proof}
+
+\section{Workload fluctuations at and above the square-root scale}\label{sec:fluct}
+We prove Theorem~\ref{thm:supercritical} using the Bernoulli model of Section~\ref{sec:bernoulli}. Write $\bar g=\int g\,d\nu$ and $\mu_{\mathcal A}=\int g\,d\nu_{\mathcal A}$. Let $A_t=\int\Delta P_t g\,d\nu_{\mathcal A}$. Lemma~\ref{lem:variance} with $f=g$ yields
+\[
+ \Var(\mu_{\mathcal A})=\lambda p\int_0^\infty \E[A_t^2]\,dt.
+\]
+Monotonicity and coalescence give $0\le\Delta P_t g(x)\le\Prob(\Theta(x+S)>t)$, and $\E A_t=a_g(t)\le1$. In particular, $a_g$ is integrable with integral at most $D$. At $t=0$, $a_g(0)>0$ by strict increase of $g$ and positive load. Continuity of $P_tg$ in the supremum norm at zero gives $V_g>0$, and the bound $a_g^2\le a_g$ gives finiteness. The idle atom and positive load give $v>0$.
+
+Recall $\TV(\nu^{[2]},\nu^{\otimes2})\le4\lambda pD$ from Section~\ref{sec:bernoulli}. Conditional independence identifies $\Var(A_t)$ with the covariance of the two evaluations of $\Delta P_tg$ in this pair. Because $\Delta P_tg\in[0,1]$, this gives $\Var(A_t)\le4\lambda pD$. Also $\Var(A_t)\le\E A_t^2\le a_g(t)$. Dominated convergence therefore gives $\int_0^\infty\Var(A_t)\,dt\to0$ as $p\to0$.
+
+Define the linear Poisson integral
+\[
+ I_p=p\left(\sum_{s\in\mathcal A,\ s\le0} a_g(-s)-\frac{\lambda}{p}\int_0^\infty a_g(t)\,dt\right).
+\]
+Its variance is $pV_g$. Inserting an extra job epoch at age $t$ changes the expected conditional mean $\mu_{\mathcal A}$ by $p a_g(t)$ on average, because the added epoch supplies an independent service mark with probability $p$ and leaves all ordinary input unchanged. The Poisson insertion formula applied to the sum gives $\E[(\mu_{\mathcal A}-\bar g)I_p]=\lambda p\int_0^\infty a_g(t)^2\,dt=pV_g$. All sums and integrals in this identity are integrable since $\mu_{\mathcal A}$ is bounded and $a_g$ is integrable. Consequently
+\[
+ \frac{1}{p}\E[(\mu_{\mathcal A}-\bar g-I_p)^2]
+ =\lambda\int_0^\infty\Var(A_t)\,dt\longrightarrow0.
+\]
+For a real argument $u$, the characteristic function of $I_p/\sqrt p$ is the exponential of
+\[
+ \frac{\lambda}{p}\int_0^\infty
+ \big(e^{iu\sqrt p\,a_g(t)}-1-iu\sqrt p\,a_g(t)\big)\,dt.
+\]
+The integrand including $1/p$ is bounded in modulus by $u^2 a_g(t)^2/2$ and converges to $-u^2a_g(t)^2/2$. Thus both $I_p/\sqrt p$ and $(\mu_{\mathcal A}-\bar g)/\sqrt p$ converge in distribution to $\mathcal N(0,V_g)$.
+
+Given $\mathcal A$, the $g(W_j)$ are independent with conditional mean $\mu_{\mathcal A}$ and conditional variance $v_{\mathcal A}=\int g^2\,d\nu_{\mathcal A}-\mu_{\mathcal A}^2$. The pair total variation bound applied to $g$ and $g^2$ gives $v_{\mathcal A}\to v$ in probability. The conditional characteristic function of the sum centered at $\mu_{\mathcal A}$ and divided by $\sqrt m$ is $(1-u^2 v_{\mathcal A}/(2m)+O_u(m^{-3/2}))^m$. The error is uniform in $\mathcal A$ because the summands are bounded. This characteristic function converges in $L^1$ to $e^{-u^2v/2}$ as $m\to\infty$ and $p\to0$. Multiplying it by $e^{iu\sqrt m(\mu_{\mathcal A}-\bar g)}$ and averaging gives the normal limit with variance $v+\beta V_g$ when $mp\to\beta$. The independent product has the ordinary independent-sum limit.
+
+For transfer to fixed-size routing when $mp\to\beta\in(0,\infty)$ and $m\le k$ with $p=k/n\to0$, one has $p\ge c/\sqrt n$ and $m=O(\sqrt n)$. Empty initialization at time $-T$ has error at most $m\Prob(\Theta(W)>T)$ in either model, by clearing and the union bound. The finite mean of $\Theta(W)$ implies $q(x):=\sup_{t\ge x} t\Prob(\Theta(W)>t)\to0$. Take $T_n=\sqrt n\max\{n^{-1/4},\sqrt{q(n^{1/4})}\}$. Then $T_n=o(\sqrt n)$ and $T_n\ge n^{1/4}$. The initialization error is $O(\sqrt{q(n^{1/4})})$, with error zero if $q(n^{1/4})=0$. By Lemma~\ref{lem:routing} the relative entropy over this window is $O(T_n m^2/(pn^2))=o(1)$. This proves the asserted limit under fixed-size routing.
+
+If $k/\sqrt n\to\infty$ and $p\to0$, fix $\beta>0$ and take $m=\lfloor\beta/p\rfloor$. Then $m\to\infty$ and $m\le k$ eventually because $kp\to\infty$. For $b_1>0$, test whether the absolute value of the normalized sum is at most $b_1$. The lower limit of $d_{n,k,k}$ is at least the difference of the two normal probabilities of $[-b_1,b_1]$, taking the product probability first. At fixed $b_1$, the probability for the normal with variance $v+\beta V_g$ tends to zero as $\beta\to\infty$. Then sending $b_1$ to infinity gives $d_{n,k,k}\to1$.
+
+For subsequences with $p\to p_*>0$, first fix $m$. On a fixed finite time window Lemma~\ref{lem:routing} compares fixed-size routing to Bernoulli-$p$ routing, with error tending to zero. At $p=1$ the marks coincide. The Bernoulli job rate and probabilities of its finitely many projected routing marks vary continuously at $p_*$, so on the fixed window its input converges in total variation to Bernoulli-$p_*$ input by coupling their marked Poisson intensities. The stationary initialization error $m\Prob(\Theta(W)>T)$ then permits passage to infinite history by sending $T$ to infinity. Thus for fixed $m$ the projected stationary law converges in total variation to the stationary Bernoulli-$p_*$ projection.
+
+In that limiting model, the age of the last job epoch is independent of the preceding epochs expressed relative to the last epoch, and has an exponential density. Given these relative epochs, write $H_*$ for the conditional workload distribution just after the last job. At age $a$ the conditional mean of $g$ is $\int g((w-a)^+)H_*(dw)$, where $x^+=\max(x,0)$. This function is strictly decreasing wherever it is positive, since $g$ is strictly increasing and positive on $(0,\infty)$. Hence it takes the value $\bar g>0$ at most once. Independence and the age density give $\Prob(\mu_{\mathcal A}=\bar g)=0$, including at $p_*=1$. For the Bernoulli-$p_*$ projection the average of the $g(W_j)$ converges almost surely to $\mu_{\mathcal A}$ by conditional independence. For the product it converges to $\bar g$. Testing a closed interval of radius $\epsilon>0$ around $\bar g$, letting $m$ grow and then letting $\epsilon$ decrease to zero, gives total variation tending to one. Since each fixed $m$ projection is eventually available for $k/\sqrt n\to\infty$, monotonicity under projection transfers this conclusion to the original system. Every subsequence has a further subsequence where $p$ converges in $[0,1]$, so these cases prove the general claim.
 
 
 \section*{Open problems}
@@ -327,9 +438,9 @@ The projection bound \eqref{eq:general} gives $\Prob(W_1\le L,\ldots,W_\ell\le L
 \item For a fixed service law whose pair differences are absolutely continuous, find the exact growth of $k$ for
 which $d_{n,k,k}\to0$; by Theorems~\ref{thm:general} and~\ref{thm:sqrt} it lies between $n^{1/3}$ and $n^{1/2}$. The lower bound of Section~\ref{sec:lower} needs a Lebesgue-null set of differences charged by a shared job;
 for such laws a shared job only perturbs a density, and that argument does not apply.
-\item If $\sigma_*>0$ and $k/n$ stays bounded away from zero, does $d_{n,k,k}$ tend to one? The proof of
-Theorem~\ref{thm:critical-limit} uses $m$ observed queues with $m^2k/n$ bounded and $mk/n\to0$, which is impossible when
-$k$ is of order $n$; Theorem~\ref{thm:sqrt} then gives only a positive lower bound.
+\item When $k/\sqrt n\to c\in(0,\infty)$, does $d_{n,k,k}$ converge, and to what? Theorem~\ref{thm:supercritical}
+identifies the Gaussian fluctuation of one test function at this scale, and Theorem~\ref{thm:sqrt} bounds the distance
+below, but a limit of the full distance needs control of all test functions at once.
 \item Can the second-moment assumption be dropped or weakened? Section~\ref{sec:upper} uses it only through $\E W<\infty$, which
 makes the mean clearing time $D$ finite; with $\E S^2=\infty$ the charge per multi-hit job is infinite in mean.
 \item Do the conclusions hold for heterogeneous servers or non-uniform routing, as in the setting of
@@ -360,10 +471,10 @@ The author holds equity in Heights Labs and in Convex Nexus Capital and has a ma
 These entities are included in the funding declaration above.
 
 \section*{Declaration of generative AI and AI-assisted technologies}
-On 10 December 2026 a Codex agent (OpenAI), working on a list of open problems, proposed Theorems~\ref{thm:general}--\ref{thm:critical}
+On 10 December 2026 a Codex agent (OpenAI), working on a list of open problems, proposed Theorems~\ref{thm:general}--\ref{thm:supercritical}
 and wrote their proofs. In December 2026 Claude Opus~5.5
-(Anthropic), working in Claude Code, checked the proofs in Sections~\ref{sec:upper}--\ref{sec:critical} line by line, restricted the statements of Theorems~\ref{thm:critical-limit} and~\ref{thm:critical} to what these
-proofs give, and prepared the manuscript. The
+(Anthropic), working in Claude Code, checked the proofs in Sections~\ref{sec:upper}--\ref{sec:fluct} line by line, wrote Section~\ref{sec:bernoulli} from
+the Codex proofs, and prepared the manuscript. The
 proofs are written out in full and do not rely on computation. The results of Harchol-Balter~\cite{harchol},
 Wang et al.~\cite{wang} and Mohanty et al.~\cite{mohanty} recalled in Section~\ref{sec:intro} are theirs.
 The author chose the line of problems and directed the work, and is responsible for every mathematical claim in the
@@ -421,8 +532,14 @@ $\eta_T,\sigma_T,\sigma_*$ & pair law after one shared job of uniform age in $(0
 $\Theta(y),D(T)$ & clearing time from workload $y$; $\int_T^\infty\Prob(\Theta(W+S)\ge t)\,dt$\\
 $\alpha,J,B_T,h_T$ & limit of $m^2k/n$, count of shared pairs, null support of the singular part, normalized density\\
 $q_{\rm at},q_{\rm ac},S_{\rm at},B_{\rm at}$ & atomic and absolutely continuous masses, atomic service, atomic clearing time\\
-$\mathcal N,n_j,\delta_j,Z,q_n,\mu_n,Y_n$ & indices with $k\le n^{3/4}$, scales, offsets and counts of the counterexample\\
+$\mathcal M,n_j,\delta_j,Z,q_n,\mu_n,Y_n$ & indices with $k\le n^{3/4}$, scales, offsets and counts of the counterexample\\
 $w_L,u_{\ell,n},b_{\ell,n}$ & $\Prob(W\le L)$, arrival rate to $\ell$ queues, certificate probability\\
+$\nu_{\mathcal A},\nu^{[2]},r$ & conditional workload law given the job epochs, Bernoulli pair law, shared rate $\lambda p$\\
+$P_t,\Delta,F$ & one-queue semigroup, $\Delta f(x)=\E[f(x+S)-f(x)]$, pair test in Lemma~\ref{lem:variance}\\
+$U_t^\pm,a_g,v,V_g$ & coupled workloads, insertion response, marginal variance, integrated squared response\\
+$\mu_{\mathcal A},A_t,v_{\mathcal A},I_p$ & conditional mean of $g$, conditional mean of $\Delta P_tg$, conditional variance, linear Poisson integral\\
+$\beta,\mathcal N(0,v)$ & limit of $mp$; centred normal law of variance $v$\\
+$T_n,q(x),p_*,H_*$ & comparison window, clearing-time tail envelope, limit of $p$, workload law after the last job\\
 $c,C,c_0$ & positive constants that may vary by occurrence\\
 \bottomrule
 \end{longtable}
