@@ -14,6 +14,7 @@
 \newcommand{\Prob}{\mathbb P}
 \newcommand{\Law}{\mathcal L}
 \newcommand{\ind}{\mathbf 1}
+\newcommand{\Var}{\operatorname{Var}}
 \setlength{\emergencystretch}{2.5em}
 
 \begin{document}
@@ -38,7 +39,8 @@ stationary workload of $k$ queues and the product of its marginals is at most $C
 $k=o(n^{1/3})$. The exponent cannot be improved for the whole class: when the difference of two independent positive
 service requirements has a nonzero singular component, as for deterministic service, the distance is at least
 $c\min\{1,k^3/n\}$. For every service law the distance is at least $c\min\{1,k^4/n^2\}$, so no law gives
-independence beyond $k=o(n^{1/2})$.
+independence beyond $k=o(n^{1/2})$. When $k^3/n\to\alpha$, the distance converges to $1-\exp(-\lambda\alpha\sigma_*/2)$, where $\sigma_*$ measures
+the singular part of the response of two queues to one shared job.
 \end{abstract}
 
 \maketitle
@@ -63,7 +65,7 @@ of the workloads. So $d_{n,k,k}$ also measures how far the workloads met by an a
 Harchol-Balter asks how far $k$ can grow while preserving independence \cite[Section~5]{harchol}. Wang et al.\
 establish $k=o(n^{1/4})$ for finite-second-moment service and discuss improved sufficient scales under additional
 moment assumptions \cite[Theorem~1 and Section~5.4]{wang}. For exponential service, they give
-$k=o(n^{1/3}/(\log n)^2)$ and show dependence of two stationary queue lengths for $k=\Theta(n)$
+$k=o(n^{1/3}/(\log n)^2)$ and show dependence of two stationary queue lengths when $k$ is of order $n$
 \cite[Section~5.4 and Appendix~C]{wang}. Mohanty et al.\ establish a fourth-root sufficient scale in a heterogeneous
 system, using a finite-window bound on arrivals that hit multiple observed queues \cite[Theorem~1 and Eq.~(27)]{mohanty}; their numerical comparisons of mean task completion times suggest that the
 independence assumption continues to hold for larger $k$ \cite[Section~VII-A]{mohanty}.
@@ -98,12 +100,29 @@ d_{n,k,k}\ge c_0\min\{1,k^4/n^2\}\quad(2\le k\le n).
 In particular $d_{n,k,k}\to0$ requires $k=o(\sqrt n)$, whatever the service law.
 \end{theorem}
 
-The hypothesis of the lower bound holds for every law with a positive atom, deterministic service included, and also
+At the cube-root scale the distance has a limit, which we now describe.
+
+\begin{theorem}\label{thm:critical-limit}
+Let $\nu=\Law(W)$. Run two independent stationary queues and insert a shared job at an independent uniform time in $(-T,0)$, with independent service marks. Let $\eta_T$ be the resulting two-workload law at time $0$, and $\sigma_T\in[0,1]$ the mass of its singular part relative to $\nu^{\otimes2}$. Then $\sigma_*:=\lim_{T\to\infty} T\sigma_T$ exists and is finite. Suppose $1\le m\le k$ and $m^2 k/n\to\alpha\in[0,\infty)$, with $m\to\infty$ when $\alpha>0$. Then
+\begin{equation}
+ d_{n,k,m}\longrightarrow 1-\exp(-\lambda\alpha\sigma_*/2).
+ \label{eq:critical-limit}
+\end{equation}
+The coefficient $\sigma_*$ is zero exactly when the law of $S-S'$ conditional on $S,S'>0$ is absolutely continuous. When the service law is a mixture of point masses and an absolutely continuous measure, the coefficient has the clearing-time formula \eqref{eq:atomic-critical-mass}. If $k^3/n\to\infty$, $k/n\to0$ and $\sigma_*>0$, then $d_{n,k,k}\to1$.
+\end{theorem}
+
+For laws whose pair differences are absolutely continuous the cube root is still the right scale for the class as a whole.
+
+\begin{theorem}\label{thm:critical}
+Consider service laws for which the law of $S-S'$ conditional on $S,S'>0$ is absolutely continuous. The convergence $d_{n,k,k}\to0$ holds for every fixed law in this class if and only if $k=O(n^{1/3})$. For every sequence with $k^3/n\to\infty$ and every prescribed load $\rho\in(0,1)$, there is a fixed compactly supported absolutely continuous service law for which $\liminf d_{n,k,k}>0$, and $d_{n,k,k}\to1$ along the indices with $k\le n^{3/4}$.
+\end{theorem}
+
+The hypothesis of the lower bound in Theorem~\ref{thm:general} holds for every law with a positive atom, deterministic service included, and also
 for some laws without atoms; an example is given at the end of Section~\ref{sec:lower}. The symbols are collected in Appendix~\ref{app:symbols}. The upper bound is proved for projections of
-any size: by \eqref{eq:general}, $m$ observed queues are asymptotically independent whenever $m^2k/n\to0$. Whether the
-distance is of smaller order than $k^3/n$ for a particular service law whose pair differences are absolutely
-continuous is not treated here. Theorem~\ref{thm:sqrt} bounds any such improvement: Wang et al.\ show for exponential service that two
-stationary queue lengths stay dependent when $k=\Theta(n)$ \cite[Appendix~C]{wang}, and Theorem~\ref{thm:sqrt} shows that the
+any size: by \eqref{eq:general}, $m$ observed queues are asymptotically independent whenever $m^2k/n\to0$. For a law whose pair differences are absolutely continuous, Theorem~\ref{thm:critical-limit} gives
+independence throughout $k=O(n^{1/3})$; how far beyond the cube root such a law stays independent is left open.
+Theorem~\ref{thm:sqrt} bounds that range: Wang et al.\ show for exponential service that two
+stationary queue lengths stay dependent when $k$ is of order $n$ \cite[Appendix~C]{wang}, and Theorem~\ref{thm:sqrt} shows that the
 workloads of the chosen queues are not asymptotically independent once $k$ is of order $\sqrt n$, for every service law.
 
 The upper bound rests on one observation. Remove every job that hits two or more of the observed queues; the remaining
@@ -230,13 +249,87 @@ Under a maximal coupling of $U,I$, Cauchy--Schwarz gives
 \]
 Thus $d_{n,k,k}\ge\TV(U,I)\ge c (mp)^2\ge c_0\min\{1,k^4/n^2\}$. This proves Theorem~\ref{thm:sqrt}.
 
+\section{The limit at the cube-root scale}\label{sec:critical}
+The proof of Theorem~\ref{thm:critical-limit} uses the law of one uniformly timed insertion and the count of recent jobs shared by two observed queues.
+
+\subsection{A single shared arrival at a uniform time}
+Write $\nu=\Law(W)$. The restriction of $\nu$ to $(0,\infty)$ is equivalent to Lebesgue measure. To see the lower bound on its density on $(0,M]$ for each finite $M>0$, choose $L>0$ with $\Prob(W\le L)>0$. An arrival-free interval of length $L$ gives $\nu(\{0\})>0$ by stationarity. Choose $0<s<b<\infty$ with $\Prob(s<S\le b)>0$, and an integer $v$ with $vs-1>M$. Starting empty, exactly $v$ arrivals in the first unit of time with all service requirements in $(s,b]$ give a workload greater than $M$ and at most $vb$ at time $1$. With no arrivals in the next $vb$ units, the path spends $|A|$ time in every Borel $A\subset(0,M]$. This event has fixed positive probability, so stationarity gives a strictly positive lower bound for the density on $(0,M]$. The upper bound is the occupation bound of Section~\ref{sec:lower}.
+
+For fixed $T>0$, let $\eta_T$ be the law of the two workloads at time $0$ for two independent stationary queues with one common extra job at an independent uniform time in $(-T,0)$ and independent service requirements on the extra job. If the law of $S-S'$ conditional on $S,S'>0$ is absolutely continuous, then
+\begin{equation}
+ \eta_T\ll\nu^{\otimes 2}.
+ \label{eq:pair-ac}
+\end{equation}
+For the proof, sample the age $t$ of the added job uniformly in $(0,T)$. For each coordinate independently draw a value $V_i$ with law $\nu$, an extra requirement $S_i$ with law of $S$, and an ordinary marked Poisson input on $(-T,0]$, all independent of $t$. Given $t$, start at $-t$ from $V_i$ in the baseline queue and from $V_i+S_i$ in the modified queue, using the ordinary input after $-t$ in both. The baseline workloads at time $0$ have law $\nu^{\otimes2}$ for each $t$. If a modified workload differs from its baseline at $0$, the modified queue has never emptied since $-t$, so that workload is strictly positive and equals
+\[
+ X_i(t)=V_i+S_i+A_i(t)-t,
+\]
+where $A_i(t)$ is the total ordinary service input in $(-t,0]$. Conditional on the path of that input and on $V_i,S_i$, the map $t\mapsto X_i(t)$ has slope $-1$ between finitely many jumps. Thus $X_i(t)$ has an absolutely continuous law, and its joint law with the other baseline workload is a product, since the latter has law $\nu$ given $t$ and all data of coordinate $i$. This proves absolute continuity relative to $\nu^{\otimes2}$ on the event of exactly one changed coordinate, by restricting the changed value to $(0,\infty)$. Both unchanged coordinates already have joint law dominated by $\nu^{\otimes2}$.
+
+On the event of two changed coordinates, both $S_i$ are positive. The difference $V_1+S_1-V_2-S_2$ conditional on both $S_i>0$ has a Lebesgue density. If both $V_i=0$, this is the hypothesis on the service difference. If at least one $V_i>0$, use the density of that $V_i$ conditional on positivity and its independence. Given the two ordinary input paths, partition the possible ages into the finitely many intervals on which both $A_i(t)$ are constant. On each, $(X_1(t)-X_2(t),X_2(t))$ has an absolutely continuous law when restricted to $S_1,S_2>0$: the first coordinate has a density, and after fixing the initial workloads and extra marks the second coordinate varies at slope $-1$ on the interval. Fubini applied to the fibres of any Lebesgue-null planar set proves the assertion. The change of variables $(x,y)\mapsto(x-y,y)$ preserves Lebesgue measure. Restricting both workload values to $(0,\infty)$ and using the equivalence for $\nu$ proves \eqref{eq:pair-ac}.
+
+\subsection{A bounded number of shared pairs}
+Suppose $m^2 k/n\to\alpha<\infty$. For $\alpha=0$, equation~\eqref{eq:general} proves \eqref{eq:critical-limit}, so take $\alpha>0$ and $m\to\infty$. In this subsection $H$ counts the hits of one job in the observed $m$ queues. Fix $T>0$. Remove the multi-hit jobs before time $-T$ and add independent streams of rate $r_m$ before $-T$ to restore each marginal arrival rate. The proof of \eqref{eq:general}, applied only to deleted points older than $T$, bounds the workload discrepancy from this change by $2mr_m D(T)$, where
+\[
+ D(T)=\int_T^\infty\Prob(\Theta(W+S)\ge t)\,dt
+\]
+and $\Theta(y)$ is the clearing time from workload $y$ with the ordinary arrival input. In each of the two comparisons with deletion only, the upper marginal input has rate $\lambda$ before and after $-T$, and has the ordinary future input after an adjoined point. Hence the same tail integrand applies. The product law at time $-T$ is $\nu^{\otimes m}$ and is independent of the input after $-T$. Here $mr_m=O(1)$ and $D(T)\to0$ by finiteness of $D$.
+
+In the interval $(-T,0]$, replace the rate-$\lambda-r_m$ singleton streams by independent rate-$\lambda$ streams. The relative entropy of the original singleton inputs from the replacement inputs is at most $mTr_m^2/\lambda$, by the Poisson rate divergence formula and $\log u\le u-1$. The marks have the same conditional laws and the shared input remains independent of these streams. This term tends to zero for fixed $T$ since $r_m=O(1/m)$. The probability of any job with at least three hits is at most $T\Lambda\E[(H)_3]/6=O(Tm^3k^2/n^2)=o(1)$, by counting specified triples and using $m^2k/n=O(1)$ and $mk/n\to0$. Delete these jobs for the remainder of the comparison. The remaining shared jobs each hit a uniform pair. Their count $J$ is Poisson, and its mean satisfies
+\[
+ T\Lambda\Prob(H=2)\longrightarrow T\lambda\alpha/2 .
+\]
+Indeed $\Lambda\E\binom{H}{2}=\lambda m(m-1)(k-1)/[2(n-1)]$, and the difference between $\binom{H}{2}$ and $\ind_{\{H=2\}}$ is bounded by $(H)_3/2$. Conditional on $J$, their unordered times are independent uniform samples and their pairs are independently uniform, independently of the times. For each fixed $J$, the probability that two of the pairs overlap is at most $4\binom J2/m$. Conditional on no overlap, there are $J$ disjoint pairs placed uniformly in the $m$ queues. Each pair has final joint law $\eta_T$, independently over pairs, and the other coordinates have law $\nu$ independently of those pairs.
+
+Choose a measurable $\nu^{\otimes2}$-null set $B_T$ supporting the singular part of $\eta_T$. For fixed $J$, the law of the $J$ pairs on disjoint placements can be sampled by drawing each pair from the singular part with probability $\sigma_T$ and otherwise from the normalized absolutely continuous part, independently of all placements. The event that any pair of observed workloads, in increasing index order, belongs to $B_T$ has product probability zero. Under the law with $J$ pairs drawn from $\eta_T$, this event has probability $1-(1-\sigma_T)^J$: any singular pair forces it, and when all drawn pairs are absolutely continuous their joint law is absolutely continuous relative to $\nu^{\otimes m}$. This gives a lower bound on the distance for each $J$.
+
+For the upper bound it suffices to show that the conditional law when all pairs are drawn from the absolutely continuous part approaches $\nu^{\otimes m}$ for fixed $J$. When this part has positive mass, let $h_T$ be its normalized density. If $h_T$ is bounded, the likelihood relative to $\nu^{\otimes m}$ is the average of the product of $J$ copies of $h_T$ over the uniform placements. Its expectation under the product law is one. Its second moment uses two independent placements, which overlap with probability at most $4J^2/m$. On disjoint placements the expectation of the product equals one, and on overlapping placements it is bounded by $\|h_T\|_\infty^{2J}$. The likelihood therefore approaches one in $L^2$ and hence in $L^1$. For general $h_T$, truncate and normalize it. The total variation error per pair tends to zero by integrability, and the joint error over $J$ pairs is at most $J$ times the one-pair error. This proves convergence by first sending $m$ to infinity for each truncation. For $J=0$ the law is the product, and for $\sigma_T=1$ with $J>0$ the distance is one by the null event.
+
+The Poisson counts have bounded means for fixed $T$, so their tail can be discarded and the probability of overlapping pairs tends to zero. The null event using $B_T$ is common to all values of $J$, so its probability gives the average of the lower bounds up to the overlap error. Convexity of total variation gives the corresponding upper bound by averaging the conditional distances. Since $\E[(1-\sigma_T)^J]=\exp(-\sigma_T\E J)$ for the Poisson count, the distance after the changes tends to $1-\exp(-T\lambda\alpha\sigma_T/2)$ for each fixed $T$.
+
+\subsection{The singular mass over all ages}
+The finite measure $T\eta_T$ is the integral over $t\in(0,T)$ of the two-workload laws with the shared job fixed at age $t$. Its singular mass relative to $\nu^{\otimes2}$ is $T\sigma_T$, which increases with $T$ by additivity of the Lebesgue decomposition for positive measures. On a $\nu^{\otimes2}$-null set, the same-time baseline pair contributes zero. For each age $t$, an inserted job can change a workload at time $0$ only if its upper queue has not cleared by $t$. The union bound and integration give $T\sigma_T\le2\int_0^T\Prob(\Theta(W+S)\ge t)\,dt\le2D$. Thus $\sigma_*$ exists and is finite. As $2mr_m$ stays bounded and $D(T)\to0$, sending $T$ to infinity in the finite-window comparison proves \eqref{eq:critical-limit}.
+
+If the positive service difference has a density, \eqref{eq:pair-ac} gives $\sigma_T=0$ for all $T$. Otherwise choose $B,a,q$ as in Section~\ref{sec:lower}. In the two-queue insertion experiment, when both baseline workloads are zero at insertion, both inserted requirements exceed $a$ and differ by an element of $B$, and there are no ordinary arrivals through age $t<a$, the resulting pair belongs to a $\nu^{\otimes2}$-null set of positive workload pairs. Thus $\sigma_*\ge\nu(\{0\})^2q\int_0^a e^{-2\lambda t}\,dt>0$.
+
+Suppose that the service law has only atomic and absolutely continuous components. Let $q_{\rm at}$ be the mass of the strictly positive atoms and $q_{\rm ac}$ the mass of the absolutely continuous component. For $q_{\rm at}>0$, let $S_{\rm at}$ be a service requirement conditional on belonging to the strictly positive atoms. Let $B_{\rm at}$ have the clearing-time law from initial workload $S_{\rm at}$ under independent Poisson arrivals of rate $\lambda q_{\rm at}$ with service law $S_{\rm at}$. Then
+\begin{equation}
+ \sigma_*=(1-\rho)^2 q_{\rm at}^2
+       \int_0^\infty e^{-2\lambda q_{\rm ac}t}\Prob(B_{\rm at}>t)^2\,dt .
+ \label{eq:atomic-critical-mass}
+\end{equation}
+The coefficient is zero for $q_{\rm at}=0$. For deterministic service $s>0$, $B_{\rm at}$ is the ordinary clearing time $\Theta(s)$ from initial workload $s$, and the integral is the expected minimum of two independent copies of $\Theta(s)$.
+
+For the parts with at most one changed coordinate, age averaging gives absolute continuity relative to $\nu^{\otimes2}$ as in \eqref{eq:pair-ac}. When both coordinates change, condition on the ordinary epoch times and partition the ages at those epochs. Fix on each interval the atomic or absolutely continuous component of every included work mark and whether each initial workload is positive. If at least one initial workload is positive, or any included mark is from the absolutely continuous component, the difference of the two affine workload expressions has a density. It is the sum of an independent variable with a density, possibly with sign reversed, and the remaining terms. The common age supplies the second continuous direction. The unrestricted affine measure is thus absolutely continuous on the positive orthant, and restriction to the two discrepancy events preserves absolute continuity. In all remaining cases the initial workloads are both zero, the inserted marks are positive atoms, and all ordinary marks between insertion and observation are atoms. The positive workload difference then belongs to the countable additive group generated by the positive service atoms. This gives a $\nu^{\otimes2}$-null set of workload pairs supporting the singular part.
+
+By independent Poisson thinning, the absolutely continuous marks are absent across both queues through age $t$ with probability $e^{-2\lambda q_{\rm ac}t}$. Conditional on that absence, and on inserting two positive atoms into two empty queues, each inserted requirement still affects its queue at age $t$ with probability $\Prob(B_{\rm at}>t)$, independently across queues. Indeed, the workload gap stays positive until the larger workload first empties. Zero marks have no effect. The probability for both queues to be empty at insertion is $(1-\rho)^2$ by stationarity of the mean workload, and the probability for both inserted marks to be positive atoms is $q_{\rm at}^2$. Integrating this singular contribution over ages gives \eqref{eq:atomic-critical-mass}. The atomic input is stable since $\lambda q_{\rm at}\E S_{\rm at}\le\rho<1$, so $\E B_{\rm at}=\E S_{\rm at}/(1-\lambda q_{\rm at}\E S_{\rm at})<\infty$, including when $q_{\rm ac}=0$.
+
+For an absolutely continuous positive service difference, applying \eqref{eq:critical-limit} along every subsequence on which $k^3/n$ converges proves convergence throughout $k=O(n^{1/3})$.
+
+If $k=o(n)$ and $k^3/n\to\infty$, take $m=\lfloor\sqrt{\alpha n/k}\rfloor$ for fixed $\alpha>0$. Then $m\to\infty$, $m\le k$ for all sufficiently large $n$, and $m^2 k/n\to\alpha$. Total variation cannot increase under the projection from $k$ to $m$ coordinates. Thus $\liminf d_{n,k,k}\ge1-\exp(-\lambda\alpha\sigma_*/2)$ by \eqref{eq:critical-limit}. Sending $\alpha$ to infinity gives the limit one when $\sigma_*>0$.
+
+\subsection{Counterexamples above the cube-root scale}
+Suppose $k^3/n\to\infty$. On indices with $k>n^{3/4}$, Theorem~\ref{thm:sqrt} gives $d_{n,k,k}\ge c_0$ for any fixed service law in the model. On the remaining indices $\mathcal N=\{n:k\le n^{3/4}\}$, equation~\eqref{eq:R} gives $R\to\infty$ and $p=k/n\to0$. If $\mathcal N$ is infinite, take a strictly increasing sequence of integers $n_j$ such that $R\ge16^j$ for all $n\in\mathcal N$ with $n\ge n_j$. Put $\delta_j=n_{j+1}^{-3}$ and take $Z$ uniform on $(\delta_{j+1},\delta_j)$ with probability $2^{-j}$, for $j\ge1$. Choose $n_1$ sufficiently large that $\delta_1<\rho/\lambda$, and take $S=s+Z$ with $s=\rho/\lambda-\E Z>0$. This fixed service law has a density, is supported in $[s,s+\delta_1]$, and has load $\rho$. If $\mathcal N$ is finite, any compactly supported stable density of the prescribed load suffices.
+
+Fix $a\in(0,s)$ and $L>0$ with $w_L=\Prob(W\le L)>0$. For each multi-hit job in $(-a,0]$, choose one pair uniformly from its observed recipients, independently of its service marks. Mark the job if the two offsets $Z$ on its chosen pair are at most $n^{-3}$. The probability of this test is $q_n=\Prob(Z\le n^{-3})^2$, independent of the routing and pair selection. The count of marked jobs is Poisson with mean $\mu_n=aRq_n$, and for $n\in\mathcal N\cap[n_j,n_{j+1})$ it is at least $a\,16^j 4^{-j}$, since $n^{-3}\ge\delta_j$ and $\Prob(Z\le\delta_j)\ge2^{-j}$. In particular $\mu_n\to\infty$ on $\mathcal N$.
+
+Let $Y_n$ count the marked jobs for which both chosen workloads are at most $L$ at time $-a-L$ and neither chosen queue receives another arrival in $(-a-L,0]$. For $\ell=2,4$, let $u_{\ell,n}$ be the arrival rate to the union of $\ell$ specified queues, and put
+\[
+ b_{\ell,n}=\Prob(W_1\le L,\ldots,W_\ell\le L)e^{-(a+L)u_{\ell,n}} .
+\]
+The first moment by Poisson insertion is $\E Y_n=\mu_n b_{2,n}$. The input left after adjoining the marked job is ordinary Poisson input, independent over the two time intervals determining the initial workload and the arrival-free event. For the second factorial moment, adjoin two marked jobs at distinct times. If their chosen pairs intersect, the shared queue receives two arrivals and the two jobs cannot both be counted. If the pairs are disjoint, both certificates require all four initial workloads to be at most $L$ and no arrival from the rest of the process to their union in $(-a-L,0]$. These two requirements have joint probability $b_{4,n}$, by independence of the initial workloads from those future increments. Hence $\E[(Y_n)_2]\le\mu_n^2 b_{4,n}$.
+
+The projection bound \eqref{eq:general} gives $\Prob(W_1\le L,\ldots,W_\ell\le L)=w_L^\ell+O(p)$ for each fixed $\ell$. Also $0\le\ell\lambda-u_{\ell,n}\le\binom{\ell}{2}r_2$, by inclusion--exclusion through pairs. Thus $b_{\ell,n}=(w_L e^{-\lambda(a+L)})^\ell+O(p)$, and $b_{2,n}$ stays bounded away from zero on $\mathcal N$. Dividing the variance bound $\Var(Y_n)\le\mu_n b_{2,n}+\mu_n^2(b_{4,n}-b_{2,n}^2)$ by $(\E Y_n)^2$ gives $\Prob(Y_n=0)\le C(\mu_n^{-1}+p)\to0$. A counted job leaves a pair of strictly positive workloads with absolute difference at most $n^{-3}$. Under the product law the probability of any such pair is at most $2\lambda n^{-3}\binom{k}{2}=o(1)$ by the positive workload density bound. The distance therefore tends to one on $\mathcal N$. Together with the bound $d_{n,k,k}\ge c_0$ on the other indices, this proves the remaining claim in Theorem~\ref{thm:critical}.
+
+
 \section*{Open problems}
 \begin{enumerate}
 \item For a fixed service law whose pair differences are absolutely continuous, find the exact growth of $k$ for
 which $d_{n,k,k}\to0$; by Theorems~\ref{thm:general} and~\ref{thm:sqrt} it lies between $n^{1/3}$ and $n^{1/2}$. The lower bound of Section~\ref{sec:lower} needs a Lebesgue-null set of differences charged by a shared job;
 for such laws a shared job only perturbs a density, and that argument does not apply.
-\item When $k^3/n\to\alpha\in(0,\infty)$ and the singular hypothesis holds, does $d_{n,k,k}$ converge, and to what?
-The proof gives two-sided bounds of order one but no formula for the limit.
+\item If $\sigma_*>0$ and $k/n$ stays bounded away from zero, does $d_{n,k,k}$ tend to one? The proof of
+Theorem~\ref{thm:critical-limit} uses $m$ observed queues with $m^2k/n$ bounded and $mk/n\to0$, which is impossible when
+$k$ is of order $n$; Theorem~\ref{thm:sqrt} then gives only a positive lower bound.
 \item Can the second-moment assumption be dropped or weakened? Section~\ref{sec:upper} uses it only through $\E W<\infty$, which
 makes the mean clearing time $D$ finite; with $\E S^2=\infty$ the charge per multi-hit job is infinite in mean.
 \item Do the conclusions hold for heterogeneous servers or non-uniform routing, as in the setting of
@@ -267,9 +360,10 @@ The author holds equity in Heights Labs and in Convex Nexus Capital and has a ma
 These entities are included in the funding declaration above.
 
 \section*{Declaration of generative AI and AI-assisted technologies}
-On 10 December 2026 a Codex agent (OpenAI), working on a list of open problems, proposed Theorems~\ref{thm:general}
-and~\ref{thm:sqrt} and wrote their proofs. In December 2026 Claude Opus~5.5
-(Anthropic), working in Claude Code, checked the proofs in Sections~\ref{sec:upper}, \ref{sec:lower} and~\ref{sec:sqrt} line by line and prepared the manuscript. The
+On 10 December 2026 a Codex agent (OpenAI), working on a list of open problems, proposed Theorems~\ref{thm:general}--\ref{thm:critical}
+and wrote their proofs. In December 2026 Claude Opus~5.5
+(Anthropic), working in Claude Code, checked the proofs in Sections~\ref{sec:upper}--\ref{sec:critical} line by line, restricted the statements of Theorems~\ref{thm:critical-limit} and~\ref{thm:critical} to what these
+proofs give, and prepared the manuscript. The
 proofs are written out in full and do not rely on computation. The results of Harchol-Balter~\cite{harchol},
 Wang et al.~\cite{wang} and Mohanty et al.~\cite{mohanty} recalled in Section~\ref{sec:intro} are theirs.
 The author chose the line of problems and directed the work, and is responsible for every mathematical claim in the
@@ -323,6 +417,12 @@ $G,G_0$ & generators with batch and with independent arrivals\\
 $t,u,f$ & small parameter, $t/\sqrt m$, test function\\
 $\chi,\xi,z$ & characteristic factors of $g(W)$ and $g(W+S)$, and $\xi/\chi-1$\\
 $(\ell)_j$ & falling factorial\\
+$\eta_T,\sigma_T,\sigma_*$ & pair law after one shared job of uniform age in $(0,T)$, its singular mass, $\lim T\sigma_T$\\
+$\Theta(y),D(T)$ & clearing time from workload $y$; $\int_T^\infty\Prob(\Theta(W+S)\ge t)\,dt$\\
+$\alpha,J,B_T,h_T$ & limit of $m^2k/n$, count of shared pairs, null support of the singular part, normalized density\\
+$q_{\rm at},q_{\rm ac},S_{\rm at},B_{\rm at}$ & atomic and absolutely continuous masses, atomic service, atomic clearing time\\
+$\mathcal N,n_j,\delta_j,Z,q_n,\mu_n,Y_n$ & indices with $k\le n^{3/4}$, scales, offsets and counts of the counterexample\\
+$w_L,u_{\ell,n},b_{\ell,n}$ & $\Prob(W\le L)$, arrival rate to $\ell$ queues, certificate probability\\
 $c,C,c_0$ & positive constants that may vary by occurrence\\
 \bottomrule
 \end{longtable}
