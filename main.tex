@@ -41,6 +41,7 @@ service requirements has a nonzero singular component, as for deterministic serv
 $c\min\{1,k^3/n\}$. For every service law the distance is at least $c\min\{1,k^4/n^2\}$, so no law gives
 independence beyond $k=o(n^{1/2})$. When $k^3/n\to\alpha$, the distance converges to $1-\exp(-\lambda\alpha\sigma_*/2)$, where $\sigma_*$ measures
 the singular part of the response of two queues to one shared job.
+More generally, for each integer $r\ge2$, if the differences of fewer than $r$ independent positive service requirements have densities, then at the scale $k^{2r-1}/n^{r-1}$ the singular mass of the joint workload law relative to the product is governed by the singular part of the differences of $r$ of them.
 \end{abstract}
 
 \maketitle
@@ -132,10 +133,29 @@ where $W$ and $S$ are independent and $U_t^+$ and $U_t$ start from $W+S$ and $W$
 whereas the product law gives the limit $\mathcal N(0,v)$.
 \end{theorem}
 
+Singular components of higher-order service differences give further obstructions and determine the stationary singular mass.
+
+\begin{theorem}\label{thm:higher-differences}
+Fix an integer $r\ge3$ and let $S_1,\ldots,S_r$ be independent copies of $S$. Suppose that the conditional law of $(S_1-S_r,\ldots,S_{r-1}-S_r)$ given $S_1,\ldots,S_r>0$ has a nonzero singular component with respect to $(r-1)$-dimensional Lebesgue measure. Then, for $n\ge k\ge r$,
+\[
+ d_{n,k,k}\ge c_r\min\{1,k^{2r-1}/n^{r-1}\}
+\]
+for a constant $c_r>0$ depending only on $r$, $\lambda$ and the service law. If $k^{2r-1}/n^{r-1}\to\infty$, then $d_{n,k,k}\to1$. For each $r$ and each load in $(0,1)$ there is a compactly supported positive service law with this property for which the joint differences of every $j<r$ independent services, $2\le j<r$, have a square-integrable density.
+\end{theorem}
+
+\begin{theorem}\label{thm:stationary-singular-mass}
+Write $s^\perp_{n,k,m}$ for the singular mass of the law of $(W_1,\ldots,W_m)$ relative to $\nu^{\otimes m}$. This mass is zero if and only if, for every $2\le j\le\min(k,m)$, the relative differences of $j$ independent service requirements conditional on all being positive have an absolutely continuous law. For $\min(k,m)\ge2$, it suffices to check the largest order, since the lower-order difference laws are marginals obtained by retaining the same reference service and the appropriate number of other services.
+
+Fix $r\ge2$ and suppose that this condition on service differences holds at every order $2\le j<r$. Let $\eta_{r,T}$ be the workload law after a common insertion of uniform age in $(0,T)$ into $r$ independent stationary queues, and let $\sigma_{r,T}$ be its singular mass relative to $\nu^{\otimes r}$. Then $\sigma_{r,*}:=\lim_{T\to\infty}T\sigma_{r,T}$ is finite and is positive exactly when the conditional positive differences of order $r$ have a nonzero singular part. If $k^{2r-1}/n^{r-1}\to\alpha<\infty$, then
+\begin{equation}\label{eq:stationary-singular-mass}
+ s^\perp_{n,k,k}\longrightarrow 1-\exp(-\lambda\alpha\sigma_{r,*}/r!).
+\end{equation}
+\end{theorem}
+
 The hypothesis of the lower bound in Theorem~\ref{thm:general} holds for every law with a positive atom, deterministic service included, and also
 for some laws without atoms; an example is given at the end of Section~\ref{sec:lower}. The symbols are collected in Appendix~\ref{app:symbols}. The upper bound is proved for projections of
 any size: by \eqref{eq:general}, $m$ observed queues are asymptotically independent whenever $m^2k/n\to0$. For a law whose pair differences are absolutely continuous, Theorem~\ref{thm:critical-limit} gives
-independence throughout $k=O(n^{1/3})$; how far beyond the cube root such a law stays independent is left open.
+independence throughout $k=O(n^{1/3})$; how far beyond the cube root such a law stays independent is left open, although Theorem~\ref{thm:higher-differences} shows that a singular component of higher-order differences already forces dependence below the square root.
 Theorem~\ref{thm:sqrt} bounds that range: Wang et al.\ show for exponential service that two
 stationary queue lengths stay dependent when $k$ is of order $n$ \cite[Appendix~C]{wang}, and Theorem~\ref{thm:sqrt} shows that the
 workloads of the chosen queues are not asymptotically independent once $k$ is of order $\sqrt n$, for every service law.
@@ -433,11 +453,78 @@ For subsequences with $p\to p_*>0$, first fix $m$. On a fixed finite time window
 In that limiting model, the age of the last job epoch is independent of the preceding epochs expressed relative to the last epoch, and has an exponential density. Given these relative epochs, write $H_*$ for the conditional workload distribution just after the last job. At age $a$ the conditional mean of $g$ is $\int g((w-a)^+)H_*(dw)$, where $x^+=\max(x,0)$. This function is strictly decreasing wherever it is positive, since $g$ is strictly increasing and positive on $(0,\infty)$. Hence it takes the value $\bar g>0$ at most once. Independence and the age density give $\Prob(\mu_{\mathcal A}=\bar g)=0$, including at $p_*=1$. For the Bernoulli-$p_*$ projection the average of the $g(W_j)$ converges almost surely to $\mu_{\mathcal A}$ by conditional independence. For the product it converges to $\bar g$. Testing a closed interval of radius $\epsilon>0$ around $\bar g$, letting $m$ grow and then letting $\epsilon$ decrease to zero, gives total variation tending to one. Since each fixed $m$ projection is eventually available for $k/\sqrt n\to\infty$, monotonicity under projection transfers this conclusion to the original system. Every subsequence has a further subsequence where $p$ converges in $[0,1]$, so these cases prove the general claim.
 
 
+\section{Higher-dimensional service differences}\label{sec:higher}
+Let $H$ count the hits of one job among $k$ observed queues, $x=k^2/n$, $X_r=\binom Hr$ and $R_r=\Lambda\Prob(H\ge r)$. For $k\ge r$, the sampling formula gives
+\[
+ \frac{r!}{r^{2r}}x^r\le \E X_r
+  =\frac{(k)_r^2}{r!(n)_r}\le \frac{x^r}{r!},
+\]
+where $(v)_r=v(v-1)\cdots(v-r+1)$. The lower bound uses $(k)_r/k^r\ge r!/r^r$. The upper bound follows from $\binom kr\le k^r/r!$ and $(k)_r/(n)_r\le(k/n)^r$. Conditional on hitting a specified $r$-set, each other $r$-set with $j$ additional queues is hit with probability at most $(k/n)^j$, by sampling without replacement from the remaining queues. For $n=k=r$ the only such set has $j=0$. There are $\binom rj\binom{k-r}j$ possible sets with $j$ additional queues. Expanding $X_r^2$ therefore gives $\E X_r^2\le \E X_r(1+x)^r$. Cauchy--Schwarz yields
+\begin{equation}
+ R_r\ge \lambda\frac{r!}{2^r r^{2r}}\min\{k^{2r-1}/n^{r-1},n/k\}.
+ \label{eq:higher-hit-rate}
+\end{equation}
+
+Let $B_r$ be a Lebesgue-null Borel set of relative service differences and choose $a>0$ so that $q_r=\Prob(\min_i S_i>a,\ (S_i-S_r)_{i<r}\in B_r)>0$. Choose $L$ with $\Prob(W>L)\le1/(2r)$. For each job in $(-a,0]$ hitting at least $r$ observed queues, designate a uniform $r$-subset of those recipients and order it by index. Independently of routing, the service marks on this set pass the test defining $q_r$ with probability $q_r$. The count of jobs passing the test is Poisson with mean $\mu_r=a q_r R_r$. A passing job is counted as isolated if its designated queues all have workloads at most $L$ at $-a-L$ and receive no other job through time $0$. If $Y_r$ is the isolated count, its mean is $\mu_r b_{r,n}$, with $b_{r,n}$ as in the counterexamples of Section~\ref{sec:critical}, now for $r$ specified queues. The union bound gives $b_{r,n}\ge e^{-r\lambda(a+L)}/2$. Since $Y_r$ is bounded by the Poisson candidate count, $\E Y_r^2\le\mu_r+\mu_r^2$. Thus $\Prob(Y_r>0)\ge c_r\mu_r/(1+\mu_r)$.
+
+Each isolated job leaves strictly positive workloads whose relative differences belong to $B_r$. The arrival occurs less than $a$ time units before observation, and the queues clear before it arrives. In the product law this event has probability zero: conditional on the last workload in any specified ordered $r$-tuple, the other positive workloads have a joint density. A finite union over the $r$-tuples suffices. This proves the distance lower bound using \eqref{eq:higher-hit-rate} and $n/k\ge1$.
+
+If $p=k/n\to0$ and $k^{2r-1}/n^{r-1}\to\infty$, then $\mu_r\to\infty$. The second factorial moment satisfies $\E[(Y_r)_2]\le\mu_r^2 b_{2r,n}$: overlapping designated tuples preclude joint isolation, and disjoint tuples require all $2r$ queues to clear and miss all arrivals from the background process. Any hits from one of the two adjoined jobs to the other's designated queues can only reduce the count. For fixed $\ell=r,2r$, \eqref{eq:general} and $0\le \ell\lambda-u_{\ell,n}\le\binom\ell2 r_2$ give
+\[
+ b_{\ell,n}=(\Prob(W\le L)e^{-\lambda(a+L)})^\ell+O(p).
+\]
+Consequently $\Prob(Y_r=0)=O(\mu_r^{-1}+p)\to0$. If $p$ has a positive limit along a subsequence, then $k/\sqrt n\to\infty$ there and Theorem~\ref{thm:supercritical} gives separation. Every subsequence has a further subsequence where $p$ converges, proving the claimed full limit.
+
+For the example, take $(r-2)/(r-1)<d_0<(r-1)/r$ and use Shmerkin's Theorem~A \cite{shmerkin} to choose a probability measure $\xi$ on $\mathbb R/\mathbb Z$ with $d_0$-regular support and Fourier coefficients $|\widehat\xi(h)|\le C_s(1+|h|)^{-s}$ for $s<d_0/2$. Here regularity includes the lower bound $\xi(B(y,u))\ge c u^{d_0}$ for $y$ in its support and $0<u\le1$. A maximal $u$-separated family in the support has $O(u^{-d_0})$ members, by disjointness of the balls of radius $u/3$ and that lower bound. Thus the support lifted to $[0,1]$, denoted $K$, has a cover by $O(u^{-d_0})$ intervals of length $2u$, splitting intervals at the endpoints if necessary. The image of $K^r$ by $(y_1,\ldots,y_r)\mapsto(y_i-y_r)_{i<r}$ is compact and covered by $O(u^{-rd_0})$ boxes of side $4u$. Since $r-1-rd_0>0$, it is Lebesgue-null.
+
+For $2\le j<r$, the Fourier coefficient of the $j-1$ differences modulo one at $(h_1,\ldots,h_{j-1})$ equals $\widehat\xi(-\sum_i h_i)\prod_i\widehat\xi(h_i)$. Write $a_h=|\widehat\xi(h)|^2$. Choose $s$ with $(j-1)/(2j)<s<d_0/2$. Then $a\in\ell^{j/(j-1)}(\mathbb Z)$ and the sum of the squares of the joint coefficients is $(a^{*j})(0)\le\|a\|_{j/(j-1)}^j$ by Young's convolution inequality. The convolution estimate also follows by iterating from $\ell^{j/(j-1)}$ through $\ell^{j/(j-h)}$ after $h<j$ factors and then using H\"older's inequality for the last factor. Plancherel's identity and uniqueness of Fourier coefficients for finite measures give a square-integrable density on the torus. The real differences of independent lifts to $[0,1]$ have the same property: split $[-1,1]^{j-1}$ into finitely many pieces on each of which reduction modulo one is a translation. The law on each piece maps to a submeasure of the torus law, so its density is bounded by the corresponding translated torus density. Choosing a lift $U\in[0,1]$, set $S=\rho/\lambda+\varepsilon(U-\E U)$ with $0<\varepsilon<\rho/\lambda$. This makes the loads exact, the service strictly positive, and all service differences scaled copies of the lifted ones. The null set at order $r$ has full difference probability. This proves Theorem~\ref{thm:higher-differences}.
+
+\section{The singular mass of the stationary workload vector}\label{sec:stationary-mass}
+
+We prove Theorem~\ref{thm:stationary-singular-mass} by identifying the current busy periods that share a starting arrival.
+
+\subsection{Grouping positive workloads by the arrival that starts their busy periods}
+At time zero, assign each positive workload to the job that starts its current busy period. A positive queue has such a job at a finite time in the past. Indeed, if it stays busy throughout $(-u,0]$, then its workload at zero equals its workload at $-u$ plus the ordinary input work over that interval minus $u$. The ordinary input work divided by $u$ tends almost surely to $\rho<1$, whereas $W(-u)/u\to0$ in probability by stationarity. The probability of staying busy throughout $(-u,0]$ tends to zero. The same finite-start property holds with one extra job, which contributes only finite additional work. Empty queues are assigned no job.
+
+Suppose the positive service differences have a density at every order from two through $b$, where $b\ge1$ is an integer. The sublaw on the event that every group has size at most $b$ is absolutely continuous relative to $\nu^{\otimes m}$. To see this, first restrict to histories in which all positive busy periods start in $(-u,0]$. Condition on the number and routing of jobs in that window and split the workload law by its set of positive coordinates and the designated start index of each positive coordinate. On one fixed pattern, let $a(i)$ denote the designated job of coordinate $i$, and $t_{a(i)}$ the age of that job. Its workload is
+\[
+ W_i=X_i+C_i-t_{a(i)},
+\]
+where $X_i$ is its service mark at the designated job and $C_i$ is its sum of service marks at later jobs. Restrict the designated marks to be positive. Freeze the other service marks, so that $C_i$ is fixed even when a later job starts a busy period in another queue. The $X_i$ have independent positive conditional laws in the unrestricted calculation. In each group choose one reference coordinate, and replace its workload vector by that coordinate's level and the differences from it. The difference vector is a translate of the service differences in that group. The concatenated difference vectors have a density, since they use disjoint independent service marks. Conditional on the service marks, the designated ages have a joint density, since the Poisson ages have a density in their ordered simplex. The level coordinates depend affinely on these ages with Jacobian determinant of absolute value one. By Fubini, any Lebesgue-null set of positive workload vectors in this pattern has zero probability. The restriction to the actual start pattern preserves this conclusion because it takes a submeasure of the unrestricted affine calculation. A group of size one uses only its age. Summing the patterns, and letting $u\to\infty$, proves the assertion on every face with specified zero coordinates, since $\nu$ has positive idle mass and is equivalent to Lebesgue measure on $(0,\infty)$.
+
+In the original system, groups have size at most $\min(k,m)$. Conversely, if the differences of order $j\le\min(k,m)$ have a singular component, choose a null set of those differences having positive service probability with all $j$ services greater than some $a>0$. A job hitting a fixed set of $j$ observed queues has positive rate. There is positive probability that they are all idle just before a job of age less than $a$, their marks pass the difference test, and no later job hits those queues. For instance, use the Poisson insertion formula for the count of such isolated jobs in $(-a,0]$. Its mean is positive: simultaneous idleness has positive probability by requiring bounded initial workloads and an arrival-free clearing interval, and the future arrival-free event is independent of the past and the inserted marks. The resulting positive workload differences lie in the same null set. This proves the finite-system assertion.
+
+For the insertion into $r$ independent queues, the same grouping argument applies, since the ordinary epochs and the uniformly timed insertion have a joint density conditional on the epoch counts and routing. A group of size greater than one can only be started by the insertion. If the differences of order $r$ also have a density, $\sigma_{r,T}=0$. If they have a singular component, the event of simultaneous idleness at insertion, marks passing the order-$r$ null-set test, and no later arrivals has positive probability for a positive interval of insertion ages. It follows that $T\sigma_{r,T}>0$ for some $T$. Additivity of the singular part applied to the integrated insertion laws shows that $T\sigma_{r,T}$ is increasing. Coupling each response to the ordinary product, the insertion cannot change a coordinate after its upper queue clears. Thus $T\sigma_{r,T}\le rD$. These facts prove the coefficient assertions.
+
+\subsection{A bounded number of jobs that hit \texorpdfstring{$r$}{r} observed queues}
+Here $H$ counts hits in the first $k$ queues. Let $A_{r,n}=k^{2r-1}/n^{r-1}$ and $\Gamma_{r,n}=\Lambda\Prob(H=r)$. For $k\ge r$, counting specified sets gives $\Lambda\E\binom Hr=\Lambda(k)_r^2/[r!(n)_r]\le\lambda A_{r,n}/r!$. For $k<r$, the expectation is zero. Also $H\ind_{\{H\ge r\}}\le r\binom Hr$. By Poisson insertion, the probability that any current group of size at least $r$ starts with a job older than $T$ is at most
+\begin{equation}\label{eq:old-large-groups}
+ \Lambda\E[H\ind_{\{H\ge r\}}]D(T)\le \frac{\lambda}{(r-1)!} A_{r,n}D(T).
+\end{equation}
+In fact a job counted on the left must hit at least $r$ queues, and in at least one hit queue its post-arrival workload must stay busy through the job's age. The post-arrival workload in each such queue has law $W+S$ under Poisson insertion, and its future input is ordinary and independent of the job's routing mark. This justifies the expectation over all hit queues. Applying the same inequality with $T=0$ and using the absolute continuity on patterns with groups of size less than $r$ proves \eqref{eq:stationary-singular-mass} for $\alpha=0$.
+
+Suppose $\alpha>0$. Then $k\to\infty$ and $k^2/n\to0$ by $A_{r,n}=k(k^2/n)^{r-1}$. For all sufficiently large $n$, $\Lambda \E\binom{H}{r+1}=O(A_{r,n}k^2/n)=o(1)$. Since $\binom Hr-\ind_{\{H=r\}}\le(r+1)\binom{H}{r+1}$, we have $\Gamma_{r,n}\to\lambda\alpha/r!$. For fixed $T>0$, the count $J_{r,T}$ of jobs hitting exactly $r$ queues in $(-T,0]$ is Poisson of mean $T\Gamma_{r,n}$. Conditional on the count, label these jobs in independent uniform random order. Their ages are independent uniform variables on $(0,T)$ and their hit sets are independent uniform $r$-sets, independent of the ages. The probability that the hit sets are not disjoint is at most $(r^2/k)\E\binom{J_{r,T}}2=o(1)$ since two independent uniform $r$-subsets of the $k$ queues meet with probability at most $r^2/k$.
+
+On disjoint hit sets, keep the actual workload coordinates outside their union. On each hit set replace the input by independent stationary rate-$\lambda$ input and the designated job at its original age with its original marks. The ordinary inputs used for this replacement consist of the original singleton streams and fresh independent rate-$r_k$ streams. Conditional on the count and the hit sets, the resulting $r$-coordinate blocks have independent law $\eta_{r,T}$, independent of the retained coordinates. Indeed, the retained coordinates use no marks of the designated jobs and no singleton streams from the hit sets. Independence before $-T$ and Poisson splitting within $(-T,0]$ give the factorization. The count and hit sets condition does not expose the designated ages.
+
+At time $-T$, an original and a replacement queue on a chosen hit set each differ from their common singleton-only queue with probability at most $r_kD$ using the stationary deletion coupling. This estimate holds conditional on the count and hit sets, which are independent of the inputs before $-T$. After $-T$, the queues agree if they agree initially, no other multi-hit arrival enters the queue and no fresh replacement point enters it. Given the count and hit sets, the designated job arrives just once there on disjoint placements, and the other multi-hit streams have total rate at most $r_k$ at that queue. The replacement therefore changes the entire vector with probability at most $2r\,\E[J_{r,T}]\,r_k(D+T)+o(1)=o(1)$, where the $o(1)$ includes intersecting placements. Here $r_k\le\lambda(k-1)^2/(n-1)\to0$. On intersecting placements one may leave the vector unchanged.
+
+For a fixed reference probability $Q$, the singular mass of a law $P$ is $\sup_{B:Q(B)=0}P(B)$. It changes by at most $\TV(P,P')$ under replacement by any $P'$. If two factors have singular masses $s_1,s_2$ relative to their references, their independent product has singular mass $1-(1-s_1)(1-s_2)$. This follows by expanding the products of their absolutely continuous and singular submeasures. The count and the hit sets take countably many values, so singular masses relative to a common reference average over this conditioning: take the union of the countably many null supports for the conditional singular parts.
+
+The retained subvector has a conditional absolutely continuous sublaw whenever none of its current groups has size at least $r$. The age calculation above still applies conditional on the count and hit sets. It uses the joint density of the remaining epoch times, and on disjoint placements the conditioned jobs have no hits among retained queues. A large group of retained queues is also a group of at least that size in the original projection. If its start age is at most $T$, its job has more than $r$ hits in the original projection, since all jobs with exactly $r$ hits in that interval have their hit sets among the replaced coordinates. The probability of any such recent job is $o(1)$. The probability of an older group is bounded by \eqref{eq:old-large-groups}. Averaging the conditional product singular masses, the stationary singular mass is therefore at least
+\[
+ 1-\E[(1-\sigma_{r,T})^{J_{r,T}}]-o(1)
+   =1-\exp(-T\Gamma_{r,n}\sigma_{r,T})-o(1)
+\]
+and at most the same expression with an error $o(1)+\lambda A_{r,n}D(T)/(r-1)!$ added. First send $n\to\infty$ at fixed $T$. Then send $T\to\infty$, using $D(T)\to0$, to obtain \eqref{eq:stationary-singular-mass}. Since a singular mass is at most the distance from the reference, this gives the same limit as a lower bound on $\liminf d_{n,k,k}$ at this scale.
+
+For the Salem law of Theorem~\ref{thm:higher-differences}, the limit in \eqref{eq:stationary-singular-mass} is strictly positive when $0<\alpha<\infty$. More generally, when the order-$r$ service difference law has a nonzero singular part, $A_{r,n}\to\infty$ and $k/n\to0$, the certificate count in the preceding section gives $s^\perp_{n,k,k}\to1$, since the certificate event lies in a product-null set. In full routing with deterministic service and $k=n\ge2$, all workloads are equal almost surely and $s^\perp_{n,k,k}=\rho$. Indeed, the positive diagonal has product probability zero and the empty vector has product probability $(1-\rho)^k>0$.
+
 \section*{Open problems}
 \begin{enumerate}
 \item For a fixed service law whose pair differences are absolutely continuous, find the exact growth of $k$ for
 which $d_{n,k,k}\to0$; by Theorems~\ref{thm:general} and~\ref{thm:sqrt} it lies between $n^{1/3}$ and $n^{1/2}$. The lower bound of Section~\ref{sec:lower} needs a Lebesgue-null set of differences charged by a shared job;
-for such laws a shared job only perturbs a density, and that argument does not apply.
+for such laws a shared job only perturbs a density, and that argument does not apply. The answer depends on more than the pair differences: by Theorem~\ref{thm:higher-differences}, a singular component of the order-$r$ differences forces $d_{n,k,k}\not\to0$ whenever $k^{2r-1}/n^{r-1}$ stays bounded away from zero, so for $r=3$ such a law loses independence at $k$ of order $n^{2/5}$.
 \item When $k/\sqrt n\to c\in(0,\infty)$, does $d_{n,k,k}$ converge, and to what? Theorem~\ref{thm:supercritical}
 identifies the Gaussian fluctuation of one test function at this scale, and Theorem~\ref{thm:sqrt} bounds the distance
 below, but a limit of the full distance needs control of all test functions at once.
@@ -471,9 +558,9 @@ The author holds equity in Heights Labs and in Convex Nexus Capital and has a ma
 These entities are included in the funding declaration above.
 
 \section*{Declaration of generative AI and AI-assisted technologies}
-On 10 December 2026 a Codex agent (OpenAI), working on a list of open problems, proposed Theorems~\ref{thm:general}--\ref{thm:supercritical}
+On 10 December 2026 a Codex agent (OpenAI), working on a list of open problems, proposed Theorems~\ref{thm:general}--\ref{thm:stationary-singular-mass}
 and wrote their proofs. In December 2026 Claude Opus~5.5
-(Anthropic), working in Claude Code, checked the proofs in Sections~\ref{sec:upper}--\ref{sec:fluct} line by line, wrote Section~\ref{sec:bernoulli} from
+(Anthropic), working in Claude Code, checked the proofs in Sections~\ref{sec:upper}--\ref{sec:stationary-mass} line by line, wrote Section~\ref{sec:bernoulli} from
 the Codex proofs, and prepared the manuscript. The
 proofs are written out in full and do not rely on computation. The results of Harchol-Balter~\cite{harchol},
 Wang et al.~\cite{wang} and Mohanty et al.~\cite{mohanty} recalled in Section~\ref{sec:intro} are theirs.
@@ -503,13 +590,14 @@ research}, 2026, \url{https://doi.org/10.5281/zenodo.24150837}; source at
 \url{https://github.com/yspennstate/math-brain-public/tree/5427734deee9be643d6dfbdd5e7d4baeeefe4a4a/papers/math-brain-2026-10-24}.
 \bibitem{BrainFramework} Y.~Shmalo, \emph{Brain Framework}, public software repository, 2026,
 \url{https://github.com/yspennstate/brain-framework-public/tree/46b935d26d5a2893f7790b60466387dd8da47ef5}.
+\bibitem{shmerkin} P. Shmerkin, Salem sets with no arithmetic progressions, \emph{International Mathematics Research Notices} 2017 (7), 1929--1941. DOI 10.1093/imrn/rnw097.
 \end{thebibliography}
 
 \appendix
 \section{Table of symbols}\label{app:symbols}
 \begin{longtable}{p{0.24\linewidth}p{0.68\linewidth}}
 \toprule
-Symbol & Meaning\\
+Symbol in Section~\ref{sec:stationary-mass} & Meaning\\
 \midrule
 $n,k,m$ & number of servers, job size, number of observed queues\\
 $\lambda,\Lambda,\rho$ & per-queue task rate, job rate $n\lambda/k$, load $\lambda\E S$\\
@@ -540,6 +628,11 @@ $U_t^\pm,a_g,v,V_g$ & coupled workloads, insertion response, marginal variance, 
 $\mu_{\mathcal A},A_t,v_{\mathcal A},I_p$ & conditional mean of $g$, conditional mean of $\Delta P_tg$, conditional variance, linear Poisson integral\\
 $\beta,\mathcal N(0,v)$ & limit of $mp$; centred normal law of variance $v$\\
 $T_n,q(x),p_*,H_*$ & comparison window, clearing-time tail envelope, limit of $p$, workload law after the last job\\
+$r,X_r,R_r,B_r,q_r,\mu_r,Y_r$ in Section~\ref{sec:higher} & Difference order, number of hit $r$-sets per job, rate of jobs hitting at least $r$ queues, null set of relative differences, mark-test probability, candidate mean, and isolated count.\\
+$s^\perp_{n,k,m},\eta_{r,T},\sigma_{r,T},\sigma_{r,*}$ & Stationary singular mass relative to product, uniform-age $r$-queue insertion law, its singular mass, and limiting age-integrated mass.\\
+$b,a(i),t_{a(i)},X_i,C_i$ in Section~\ref{sec:stationary-mass} & Maximum group size in the absolute continuity argument, designated starting job of queue $i$, its age, its mark there, and the sum of later marks in that queue.\\
+$A_{r,n},\Gamma_{r,n},J_{r,T}$ in Section~\ref{sec:stationary-mass} & Critical order-$r$ ratio, intensity of exact order-$r$ hits, and count of these hits of age at most $T$.\\
+$d_0,\xi,K,s,a_h,U$ in Section~\ref{sec:higher} & Support dimension, regular probability measure on the circle, its support lifted to $[0,1]$, Fourier decay exponent, squared Fourier coefficients, and a random lift of the circle measure.\\
 $c,C,c_0$ & positive constants that may vary by occurrence\\
 \bottomrule
 \end{longtable}
